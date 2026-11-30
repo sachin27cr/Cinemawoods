@@ -922,8 +922,8 @@
       "link": "",
       "source": "Your tip",
       "caption": "update + photo: FIRST LOOK | KANNADA\n*Kichcha Sudeep* is *Dada On Holiday* in *Prem's* film as first look and *title teaser* arrive\n---\nTITLE TEASER OUT | FESTIVE SEASON 2027\n---\nSudeep turns mass-meets-family Dada, in lungi swagger and attitude, in a Prem-directed entertainer that promises both action and fun.\nThe poster's rulebook is pure Dada: respect all, no crime, home by 7 PM, and family first.\nThe title teaser launched on November 27 at 6 PM on Anand Audio's YouTube channel, with Arjun Janya's music.\nPrem and Sudeep reunite after The Villain, with Dada On Holiday planned for the festive season of 2027.\n---\nPoster: @directorprems | Which Dada rule would you break first?\n---\nDADA ON HOLIDAY FIRST LOOK OUT\n\nProduced by Rupesh Kumar G, Shashi Kiran R and Rakshitha Prem. @kichchasudeepa @directorprems @arjun_janya_musician\n\nWhich Dada rule would you break first? Comment below.\n\n#dadaonholiday #kichchasudeepa #premkingkichcha #kannadacinema #sandalwood\n\n@kichchasudeep.fc @sandalwood.fc",
-      "image": "graphics/80ebd5a920.jpg",
-      "src_image": "graphics/80ebd5a920-src.jpg",
+      "image": "",
+      "src_image": "",
       "status": "posted",
       "message_id": 2720,
       "created_ts": 1795834143.5599537,
@@ -940,8 +940,8 @@
       "link": "",
       "source": "Your update",
       "caption": "DADA ON HOLIDAY FIRST LOOK OUT\n\nProduced by Rupesh Kumar G, Shashi Kiran R and Rakshitha Prem. @kichchasudeepa @directorprems @arjun_janya_musician\n\nWhich Dada rule would you break first? Comment below.\n\n#dadaonholiday #kichchasudeepa #premkingkichcha #kannadacinema #sandalwood\n\n@kichchasudeep.fc @sandalwood.fc",
-      "image": "graphics/99420b1850.jpg",
-      "src_image": "graphics/99420b1850-src.jpg",
+      "image": "",
+      "src_image": "",
       "status": "posted",
       "message_id": 2724,
       "created_ts": 1795839038.375302,
@@ -1697,6 +1697,20 @@
       "message_id": 2793,
       "created_ts": 1796002348.805847,
       "posted": {}
+    },
+    "48cdd026c2": {
+      "title": "Sriman completes dubbing for Venkatesh-starrer ‘January 12 Vidudala’",
+      "headline": "Sriman wraps up dubbing for the upcoming Venkatesh starrer January 12 Vidudala",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMDJuQ3RDVFlaYWstNVpYcmh4WW1uYXZtazl5blZtTlZfMjZtQlRaZWxfWmJzcG5sZ0JSNWJfaDVpR3lvMENPeTJNSnppaktKUDhqTmNrdW9uRzZrcnhHVjRDUmZVNzFZekNHeUo2NnZZOVBmQXdwa0NTbnZGeXF1WWlmaUo2V1hIVm5ibzhMNWVkcXZpT25UcFVoQWw2MVkzYm9CWDVzQ0TSAagBQVVfeXFMTzAybkN0Q1RZWmFrLTVaWHJoeFltbmF2bWs5eW5WbU5WXzI2bUJUWmVsX1pic3BubGdCUjViX2g1aUd5bzBDT3kyTUp6aWpLSlA4ak5ja3Vvbkc2a3J4R1Y0Q1JmVTcxWXpDR3lKNjZ2WTlQZkF3cGtDU252RnlxdVlpZmlKNldYSFZuYm84TDVlZHF2aU9uVHBVaEFsNjFZM2JvQlg1c0NE?oc=5",
+      "source": "Social News XYZ",
+      "caption": "Actor Sriman has finished his dubbing work for the upcoming Telugu drama January 12 Vidudala starring Venkatesh in Tollywood. The film has generated a lot of buzz among fans who are eagerly waiting for updates from the makers. Sriman shared his excitement about the project on social media while updating fans about his portions. The movie is progressing at a fast pace and the team is currently busy with post-production work. More details regarding the theatrical release and promotional events are expected to be announced soon. This marks another exciting project for Venkatesh in Telugu cinema. Tag a friend who needs to see this update!\n\n#January12Vidudala #Venkatesh #Tollywood #MovieUpdate #Sriman",
+      "image": "",
+      "src_image": "",
+      "article_image": "",
+      "status": "awaiting_image",
+      "message_id": 2795,
+      "created_ts": 1796016666.8508105,
+      "posted": {}
     }
   },
   "done_updates": [
@@ -2001,7 +2015,7 @@
     530305013,
     530305535
   ],
-  "last_batch_ts": 1796002348.80585,
+  "last_batch_ts": 1796016666.8508127,
   "albums_done": {},
   "open_req": {
     "kind": "meme",
