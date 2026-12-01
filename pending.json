@@ -1585,6 +1585,48 @@
       "message_id": 2823,
       "created_ts": 1796088683.4819505,
       "posted": {}
+    },
+    "21d62f2410": {
+      "title": "Orijinal OTT Release: Sreenath Bhasi’s Malayalam Movie to Stream on Multiple Platforms",
+      "headline": "Sreenath Bhasi’s Malayalam survival drama Orijinal heads to multiple streaming platforms",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBoM0hhOFQ5NEc2bS1qc2hBNV9vWk1IekVaUWVCaTFLVWkxeGtxUkNGTE5DZ2lGZE9vc2sxd3NtaGhwV3JnellHdkk0Y2IzTGZVX05LM3o5MjV4WVFuaU1YLW1iMHM1QkdMV1VWejNFZ3JNbjDSAXhBVV95cUxNX0VUeU9lZDhLNzlFZDhyX1hVbHJjUVcwNDJDZFhBcUhqNWRBSkg3eVc4LVFoZzZfczhPUm5zeXNNWmVORG01VXdUOVJMbnl0dDRHUzdueTQ3azJvZ2dUcEhwS0Y3VzYycWhyUFFWNFgyc0UxX2RndlM?oc=5",
+      "source": "Kerala TV",
+      "caption": "Sreenath Bhasi returns with a gripping survival drama as his Malayalam film Orijinal prepares for its digital premiere. The movie is set to stream across multiple OTT platforms, giving fans a chance to experience the tense thriller from home. Directed by newcomer Jithin C.J., the film follows a group of friends who find themselves in a remote forest facing unexpected perils. The theatrical run received praise for its realistic portrayal of survival instincts and the intense performances of the lead cast. Mollywood audiences have eagerly awaited this digital release announcement since the theatrical window closed. Will you be streaming this survival thriller on your screens this weekend?\n\n#Orijinal #SreenathBhasi #Mollywood #OTTRelease #MalayalamCinema",
+      "image": "",
+      "src_image": "",
+      "article_image": "",
+      "status": "awaiting_image",
+      "message_id": 2825,
+      "created_ts": 1796101300.3916466,
+      "posted": {}
+    },
+    "52823fb59e": {
+      "title": "Vrushakarma Tamil Release Confirmed; Updates Pending for Other Languages",
+      "headline": "Vrushakarma Tamil Release Confirmed; Updates Pending for Other Languages",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPdFN4ekdwNlVDVnFyUkxMUDhjOTNJamhrRWRJYVR4cVJNYmtVblAyNHJiRDlzTmFab2pMMnU0Ymt0Y1hCQldhOEJpWHZIWDZ2S2d5eUJwckRUM0lrMVdLMGF5c0xaUlU0dTBOS3VQOFQzdE9mYXJjQVJjWHpfZmwtTm80S0hid1M4aXUya0lsaDc4X05jczVNSnBWeWRXT28?oc=5",
+      "source": "FlipItMoney",
+      "caption": "Fans of Tamil cinema can look forward to seeing Vrushakarma hit theatres across the state soon. The makers have officially confirmed the Tamil version's theatrical arrival, while announcements for other regional languages are expected in the coming days. This fantasy drama has generated significant curiosity among moviegoers following its early promotional materials. Further details regarding the exact release date, star cast, and advance bookings will be revealed by the production team shortly. Stay tuned for more official updates as the promotion campaign gathers momentum. Are you excited to watch Vrushakarma on the big screen?\n\n#Vrushakarma #PanIndiaMovie #Kollywood #MovieRelease #TamilCinema",
+      "image": "",
+      "src_image": "",
+      "article_image": "",
+      "status": "awaiting_image",
+      "message_id": 2826,
+      "created_ts": 1796101308.8736033,
+      "posted": {}
+    },
+    "d73ffefce7": {
+      "title": "Bolagolam OTT Release: ManoramaMAX Adds New Malayalam Movie to Its Upcoming Releases",
+      "headline": "ManoramaMAX announces the upcoming OTT release date for Malayalam film Bolagolam",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE14ODJfanBZLUk3YmZhNGUxNDZUU0RvOC1ERUxzeHIwb1pDbDFrNHZoZmNrWi1lWmROV1dSUk5UM05GM05fdFdyUlZrMDBCbXJDMldXdGJFXzdYZ0ltd2NCWVJaQXBvbW5VRWN3WElSaEFwM3Z6UmfSAXZBVV95cUxNeDgyX2pwWS1JN2JmYTRlMTQ2VFNEbzgtREVMc3hyMG9aQ2wxazR2aGZja1otZVpkTldXUlJOVDNORjNOX3RXclJWazAwQm1yQzJXV3RiRV83WGdJbXdjQllSWkFwb21uVUVjd1hJUmhBcDN2elJn?oc=5",
+      "source": "Kerala TV",
+      "caption": "Bolagolam is heading to your screens soon with its official digital streaming debut on Malayalam OTT platform ManoramaMAX. Fans of Malayalam cinema can now look forward to watching this engaging drama from the comfort of their homes. The movie brings a fresh narrative to the streaming space, expanding the digital catalog for Mollywood releases this season. Viewers who missed the theatrical run will soon have easy access to the film online. Stay tuned to the platform for the exact premiere date announcement. This digital release gives the movie a wider reach among regional content lovers.\n\n#SouthIndianCinema #Tollywood #Kollywood #Sandalwood #Mollywood",
+      "image": "",
+      "src_image": "",
+      "article_image": "",
+      "status": "awaiting_image",
+      "message_id": 2827,
+      "created_ts": 1796101317.7723358,
+      "posted": {}
     }
   },
   "done_updates": [
@@ -1889,7 +1931,7 @@
     530305526,
     530305535
   ],
-  "last_batch_ts": 1796088683.4819524,
+  "last_batch_ts": 1796101317.7723384,
   "albums_done": {},
   "open_req": {
     "kind": "meme",
