@@ -1585,6 +1585,20 @@
       "message_id": 2849,
       "created_ts": 1796170671.8572776,
       "posted": {}
+    },
+    "b0eecb4353": {
+      "title": "Manikandan’s Tamil film ‘Makkal Kaavalan’s trailer released",
+      "headline": "Manikandan's Makkal Kaavalan trailer promises a gripping rural entertainer",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAxRzdGYUxZZkFkcFhZRmo5OU5MdzktUzJ6QWprUUNUVEdRMWhaZ2xCYzRyZU9XRkZWa0dLcDliVkUzenMtZmVBSWpkRW9Ma2hhdG9aaXdUb1RVRXJ0NVA2MVZKa2ZLS0xJU21lM0VWM2t2YzRmYW82RmZjdk5vM3M?oc=5",
+      "source": "Indian Broadcasting World",
+      "caption": "Manikandan returns with a compelling rural story as the official trailer for Makkal Kaavalan arrives to build strong anticipation across Kollywood. The engaging Tamil cinema preview introduces audiences to a rustic world packed with local politics, intense drama, and powerful character dynamics. The actor takes center stage in a role that highlights his trademark grounded screen presence and emotional depth. Fans of rural dramas will find plenty to root for as the promotional cut hints at a gritty, rooted narrative with high stakes. Tamil film enthusiasts have been eagerly awaiting fresh updates on this project ever since the initial announcements were made. The trailer successfully sets the tone for what to expect from the upcoming theatrical release. Drop a comment below to share your thoughts on this exciting new trailer.\n\n#MakkalKaavalan #Manikandan #Kollywood #Trailer #TamilCinema",
+      "image": "",
+      "src_image": "",
+      "article_image": "",
+      "status": "awaiting_image",
+      "message_id": 2851,
+      "created_ts": 1796175064.7651079,
+      "posted": {}
     }
   },
   "done_updates": [
@@ -1889,7 +1903,7 @@
     530305534,
     530305491
   ],
-  "last_batch_ts": 1796170671.8572807,
+  "last_batch_ts": 1796175064.765112,
   "albums_done": {},
   "open_req": {
     "kind": "meme",
