@@ -677,6 +677,10 @@ def handle_message(message: dict, store: dict) -> bool:
         return _apply_image(item_id, item, file_id, text)
     if item:
         return False  # a text reply to a draft is not a tip
+    if file_id and not (text or "").strip() and not message.get("reply_to_message"):
+        # a bare screenshot (no words): same as  post  + screenshot - write the post AND build the card from the picture
+        # cut out of the screenshot, instead of waiting for a separate photo
+        return _post_from_shot(message, store, file_id, "", bool(message.get("_carousel")))
     return tips.handle_tip(message, store, file_id)
 
 
