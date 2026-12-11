@@ -190,7 +190,7 @@ def _parse_shot(reply: str):
         return None
 
     def get(key):
-        m = re.search(rf"(?im)^\s*{key}\s*:\s*(.*)$", reply)
+        m = re.search(rf"(?im)^[ \t]*{key}[ \t]*:[ \t]*(.*)$", reply)
         return " ".join(m.group(1).split()) if m else ""
     desc = ""
     m = re.search(r"(?is)\bDESCRIPTION\s*:\s*(.+)$", reply)
@@ -261,11 +261,31 @@ def handle_update_screenshot(message: dict, store: dict, file_id: str, brief: st
                      "in the caption, or write the post yourself in the  update:  format (send  update:  alone to see it).")
         return False
     store["open_req"] = {"kind": "update", "fields": f, "ts": time.time()}
+    pic = shot_pic(data)
+    if pic:
+        tg.send_text("📰 UPDATE TEXT\n\n" + as_message(f) +
+                     "\n\nI cut the picture out of your screenshot (Instagram's icons removed) and I'm building the card now. "
+                     "To use a better picture, reply to the finished draft with it. To change words, copy the text above, edit it "
+                     "and send it back as the CAPTION of a photo.")
+        print(f"Update text written from a screenshot: {f['headline'][:60]} (picture cut from the screenshot)")
+        return build_from_open(message, store, ["file:" + pic]) or True
     tg.send_text("📰 UPDATE TEXT\n\n" + as_message(f) +
                  "\n\nNow send the poster/photo (ONE photo, no caption). You'll get the finished card to approve.\n"
                  "To change any words, copy the text above, edit it and send it back as the CAPTION of the photo.")
     print(f"Update text written from a screenshot: {f['headline'][:60]}")
     return True
+
+
+def shot_pic(data: bytes) -> str:
+    """Path of the post picture cut out of a screenshot (see shot_crop.py), '' when it could not be found."""
+    try:
+        import shot_crop
+        from graphic_gen import OUT_DIR
+        path = os.path.join(OUT_DIR, f"shot-{hashlib.sha1(data[:4096]).hexdigest()[:10]}-{int(time.time()) % 100000}.jpg")
+        return shot_crop.crop_to_file(data, path) or ""
+    except Exception as e:
+        print(f"[WARN] Picture from screenshot failed ({type(e).__name__}: {e})")
+        return ""
 
 
 def open_update(store: dict):

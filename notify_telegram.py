@@ -176,6 +176,13 @@ def download_file(file_id: str):
     """Downloads a file you sent to the bot. Returns bytes, or None on failure (the reason is left in LAST_ERROR)."""
     global LAST_ERROR
     LAST_ERROR = ""
+    if str(file_id).startswith("file:"):     # a picture already cut out on this machine (see shot_crop.py)
+        try:
+            with open(file_id[5:], "rb") as fh:
+                return fh.read() or None
+        except OSError as e:
+            LAST_ERROR = f"file: {type(e).__name__}"
+            return None
     if str(file_id).startswith("url:"):      # a picture link from an Instagram post (see ig_link.py), not a Telegram file
         for attempt in range(3):
             try:

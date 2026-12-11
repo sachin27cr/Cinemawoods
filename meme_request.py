@@ -273,6 +273,15 @@ def handle_meme_screenshot(message: dict, store: dict, file_id: str, brief: str 
     top, bottom, desc = parsed
     store["open_req"] = {"kind": "meme", "top": top, "bottom": bottom, "caption": desc, "ts": time.time(),
                          "carousel": bool(message.get("_carousel"))}
+    import update_request
+    pic = update_request.shot_pic(data)
+    if pic:
+        tg.send_text("🖼 MEME TEXT\n\nTOP: " + _plain(top) + "\nBOTTOM: " + _plain(bottom) +
+                     "\n\nPOST DESCRIPTION:\n" + desc +
+                     "\n\nI cut the picture out of your screenshot (Instagram's icons removed) and I'm building the meme now. "
+                     "To use other photos, send them (1 to 4, one album, no caption) and I'll rebuild it.")
+        print(f"Meme text written from a screenshot: {top[:60]} (picture cut from the screenshot)")
+        return build_from_open(message, store, ["file:" + pic]) or True
     tg.send_text("🖼 MEME TEXT\n\nTOP: " + _plain(top) + "\nBOTTOM: " + _plain(bottom) +
                  "\n\nPOST DESCRIPTION:\n" + desc +
                  "\n\nNow send the photo(s) for the card - 1 to 4, as one album, with no caption. "

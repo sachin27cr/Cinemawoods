@@ -481,6 +481,34 @@ def _restyle_news(item_id: str, item: dict, kind: str, style: str, message: dict
     return changed
 
 
+def _post_from_shot(message: dict, store: dict, file_id: str, brief_txt: str = "", carousel: bool = False) -> bool:
+    """`post` + screenshot: writes the post from the screenshot, then builds the card around the picture cut out of the
+    same screenshot (falls back to waiting for a photo)."""
+    plain = dict(message, _brief=brief_txt)
+    plain["caption"] = plain["text"] = ""
+    before = set(store["items"])
+    changed = tips.handle_tip(plain, store, file_id)
+    new = [k for k in store["items"] if k not in before and store["items"][k].get("status") == "awaiting_image"]
+    if not new:
+        return changed
+    pic = ""
+    try:
+        data = tg.download_file(file_id)
+        pic = update_request.shot_pic(data) if data else ""
+    except Exception as e:
+        print(f"[WARN] Picture from screenshot failed ({type(e).__name__})")
+    if pic:
+        tg.send_text("I cut the picture out of your screenshot (Instagram's icons removed) and I'm building the post card now. "
+                     "To use a better picture, reply to the finished draft with it.")
+        _apply_image(new[0], store["items"][new[0]], "file:" + pic, "")
+        return True
+    store["open_req"] = {"kind": "post", "item_id": new[0], "ts": time.time(), "carousel": carousel}
+    if carousel:
+        tg.send_text("Carousel post: now send the picture(s) as one album - the first becomes the card, "
+                     "and all of them follow as swipe photos.")
+    return True
+
+
 def _handle_ig_link(message: dict, store: dict, parsed: tuple) -> bool:
     """`update|meme|post <Instagram link>`: reads the post (caption + picture) and builds the draft with no screenshots."""
     kind, style, code, url_user, hints, brief_txt = parsed
@@ -587,19 +615,7 @@ def handle_message(message: dict, store: dict) -> bool:
     _post_rest, _post_brief = brief.split(re.sub(r"(?i)^\s*post\s*[:\-]?\s*", "", text, count=1)) if re.match(r"(?i)^\s*post\b", text) else (None, "")
     if file_ids and _post_rest == "" and not message.get("reply_to_message"):
         # just the word "post" (optionally  brief: ...) with a screenshot: write the post from it, the picture comes next
-        plain = dict(message, _brief=_post_brief)
-        plain["caption"] = plain["text"] = ""
-        before = set(store["items"])
-        changed = tips.handle_tip(plain, store, file_ids[0])
-        new = [k for k in store["items"] if k not in before and store["items"][k].get("status") == "awaiting_image"]
-        if new:
-            store["open_req"] = {"kind": "post", "item_id": new[0], "ts": time.time(),
-                                 "carousel": bool(message.get("_carousel"))}
-            if message.get("_carousel"):
-                tg.send_text("Carousel post: now send the picture(s) as one album - the first becomes the card, "
-                             "and all of them follow as swipe photos.")
-            changed = True
-        return changed
+        return _post_from_shot(message, store, file_ids[0], _post_brief, bool(message.get("_carousel")))
     _replied = (message.get("reply_to_message") or {}).get("message_id")
     _reply_to_draft = bool(_replied) and any(v.get("message_id") == _replied for v in store["items"].values())
     if file_ids and not text.strip() and not _reply_to_draft:
@@ -611,15 +627,7 @@ def handle_message(message: dict, store: dict) -> bool:
             if req["type"] == "meme":
                 return meme_request.handle_meme_screenshot(dict(message, **({"_carousel": True} if req.get("carousel") else {})),
                                                            store, file_ids[0], req.get("brief", ""))
-            plain = dict(message, _brief=req.get("brief", ""))
-            plain["caption"] = plain["text"] = ""
-            before = set(store["items"])
-            changed = tips.handle_tip(plain, store, file_ids[0])
-            new = [k for k in store["items"] if k not in before and store["items"][k].get("status") == "awaiting_image"]
-            if new:
-                store["open_req"] = {"kind": "post", "item_id": new[0], "ts": time.time(), "carousel": bool(req.get("carousel"))}
-                changed = True
-            return changed
+            return _post_from_shot(message, store, file_ids[0], req.get("brief", ""), bool(req.get("carousel")))
         if req.get("kind") == "post_text" and time.time() - req.get("ts", 0) < meme_request.OPEN_TTL:
             store.pop("open_req", None)
             ids = file_ids if req.get("carousel") else file_ids[:1]
