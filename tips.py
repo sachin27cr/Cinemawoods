@@ -144,7 +144,8 @@ def handle_tip(message: dict, store: dict, file_id=None) -> bool:
             tg.send_text("I could not read any film news text in that picture. Add a caption saying what the news is "
                          "(a photo WITH a caption becomes a post using that picture), or send the news as text.")
             return False
-        text = shot_text
+        import brief as _brief
+        text = shot_text + _brief.block(message.get("_brief", ""))
         file_id = None  # the screenshot is the source of the information, not the poster
     if not text:
         tg.send_text("I got the photo but no caption. Add a caption saying what the news is, "

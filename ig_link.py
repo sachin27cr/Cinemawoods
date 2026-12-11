@@ -36,24 +36,35 @@ MAX_PAGES_TRIED = 40     # watchlist pages tried before giving up
 
 
 def parse(text: str):
-    """(kind, style, shortcode, url_user, hint_handles) when the message is  <meme|post|update> <instagram link>, else None."""
+    """(kind, style, shortcode, url_user, hint_handles, brief) when the message is  <meme|post|update> <instagram link>
+    [brief], else None. Anything typed after the link (after |, : or a new line, or after  brief: ) is the brief; it only
+    counts when the message STARTS with the type word, so an ordinary tip that happens to hold a link is left alone."""
+    import brief as _brief
     text = text or ""
     m = LINK_RE.search(text)
     if not m:
         return None
     rest = re.sub(r"https?://(?:www\.)?instagram\.com/\S+", " ", text, count=1)
     rest = re.sub(r"https?://\S+", " ", rest)
-    handles = [h.rstrip(".") for h in re.findall(r"(?<![\w.])@([A-Za-z0-9._]{2,30})", rest)]
+    rest, marked = _brief.split(rest)
+    kinds = KIND_RE.findall(rest)
+    if not kinds:
+        return None
+    starts = bool(re.match(r"(?is)^\W*(?:meme|post|update)\b", text))
+    # page handles: only the ones that come right after the type word / link, before any brief words
     words = re.sub(r"(?<![\w.])@[A-Za-z0-9._]{2,30}", " ", rest)
-    kinds = KIND_RE.findall(words)
-    leftover = KIND_RE.sub(" ", words)
-    style = next((s for s in STYLES if re.search(rf"(?i)\b{s}\b", leftover)), "")
-    leftover = re.sub(rf"(?i)\b(?:{'|'.join(STYLES)})\b|photo", " ", leftover)
-    leftover = re.sub(r"[\W_]+", " ", leftover)
-    if not kinds or leftover.strip():
-        return None         # a tip that merely contains a link and other words is not this shortcut
+    handles = [h.rstrip(".") for h in re.findall(r"(?<![\w.])@([A-Za-z0-9._]{2,30})", rest)]
+    free = KIND_RE.sub(" ", words, count=1)
+    style = next((st for st in STYLES if re.search(rf"(?i)\b{st}\b", free)), "")
+    free = re.sub(rf"(?i)^\W*(?:{'|'.join(STYLES)})\b", " ", free.strip(), count=1) if style else free
+    free = re.sub(r"(?i)^\W*\+?\s*photo\b", " ", free.strip(), count=1)
+    free = re.sub(r"^[\s|:\-\u2013\u2014+]+", "", free.strip()).strip()
+    free = " ".join(free.split())
+    brief_txt = marked or free
+    if brief_txt and not starts:
+        return None
     user = (m.group(1) or "").lower()
-    return kinds[0].lower(), style, m.group(2), ("" if user in NOT_USER else user), handles
+    return kinds[0].lower(), style, m.group(2), ("" if user in NOT_USER else user), handles, brief_txt
 
 
 def _discover(handle: str, with_children: bool = True) -> dict:
@@ -71,7 +82,9 @@ def _find(handle: str, shortcode: str):
     """The media dict for the post on this page, None when it is not among the latest posts. Raises on API errors."""
     try:
         data = _discover(handle)
-    except urllib.error.HTTPError:
+    except urllib.error.HTTPError as e:
+        if _permission_error(e):
+            raise
         data = _discover(handle, with_children=False)   # some accounts reject the carousel field
     bd = data.get("business_discovery") or {}
     for m in (bd.get("media") or {}).get("data", []):
@@ -80,6 +93,12 @@ def _find(handle: str, shortcode: str):
             m["username"] = bd.get("username") or handle
             return m
     return None
+
+
+def _permission_error(e: Exception) -> bool:
+    """Instagram error 10 / 200: the app has no 'Advanced Access' (App Review) for reading OTHER pages."""
+    t = ig_watch._error_text(e)
+    return t.startswith(("10:", "200:", "190:")) or "Advanced Access" in t or "permission" in t.lower()
 
 
 def _images(m: dict) -> list:
@@ -92,36 +111,114 @@ def _images(m: dict) -> list:
     return [m["media_url"]] if m.get("media_url") else []
 
 
-def fetch(shortcode: str, url_user: str = "", hints=None):
-    """({'username','caption','images','video'}, note). The dict is None when the post could not be read; note says why."""
+# ---- way 1: the public EMBED page of the post (what websites use to show an Instagram post; needs no login or token)
+
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+
+
+def _unjson(x: str) -> str:
+    try:
+        return json.loads('"' + x + '"')
+    except Exception:
+        return x.replace("\\/", "/").replace("\\u0026", "&")
+
+
+def parse_embed(page: str) -> dict:
+    """{'username','caption','images','video'} from the embed page's HTML / embedded JSON ({} when there is nothing)."""
+    import html as _html
+    imgs = []
+    for u in re.findall(r'"display_url"\s*:\s*"([^"]+)"', page):
+        u = _unjson(u)
+        if u not in imgs:
+            imgs.append(u)
+    if not imgs:
+        for u in re.findall(r'<img[^>]+class="[^"]*EmbeddedMediaImage[^"]*"[^>]+src="([^"]+)"', page):
+            imgs.append(_html.unescape(u))
+    caption = ""
+    m = re.search(r'"edge_media_to_caption"\s*:\s*\{\s*"edges"\s*:\s*\[\s*\{\s*"node"\s*:\s*\{\s*"text"\s*:\s*"((?:[^"\\]|\\.)*)"', page)
+    if m:
+        caption = _unjson(m.group(1))
+    if not caption:
+        m = re.search(r'<div class="Caption">(.*?)<div class="CaptionComments"', page, re.S) or \
+            re.search(r'<div class="Caption">(.*?)</div>\s*</div>', page, re.S)
+        if m:
+            c = re.sub(r'<a class="CaptionUsername".*?</a>', "", m.group(1), flags=re.S)
+            c = re.sub(r"<br\s*/?>", "\n", c)
+            caption = _html.unescape(re.sub(r"<[^>]+>", "", c)).strip()
+    user = ""
+    m = re.search(r'class="CaptionUsername"[^>]*>([^<]+)<', page) or re.search(r'"owner"\s*:\s*\{[^{}]*?"username"\s*:\s*"([^"]+)"', page) \
+        or re.search(r'class="UsernameText"[^>]*>([^<]+)<', page)
+    if m:
+        user = _html.unescape(m.group(1)).strip().lstrip("@")
+    if not imgs and not caption:
+        return {}
+    return {"username": user, "caption": caption.strip(), "images": imgs, "video": bool(re.search(r'"is_video"\s*:\s*true', page))}
+
+
+def _embed(code: str):
+    """(info or None, reason)."""
+    url = f"https://www.instagram.com/p/{code}/embed/captioned/"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            page = r.read(3_000_000).decode("utf-8", "ignore")
+    except urllib.error.HTTPError as e:
+        return None, f"Instagram's public page answered HTTP {e.code}"
+    except Exception as e:
+        return None, f"Instagram's public page could not be opened ({type(e).__name__})"
+    info = parse_embed(page)
+    if not info:
+        return None, "Instagram's public page showed no post (it asks bots to log in)"
+    return info, ""
+
+
+# ---- way 2: the Graph API (works only when the app has 'Advanced Access' for reading other pages)
+
+def _graph(code: str, url_user: str, hints, ):
+    """(info or None, reason)."""
     if not (config.FB_PAGE_ACCESS_TOKEN and config.IG_BUSINESS_ACCOUNT_ID):
-        return None, "The bot has no Instagram access configured (FB_PAGE_ACCESS_TOKEN / IG_BUSINESS_ACCOUNT_ID)."
+        return None, "the bot has no Instagram API access configured"
     order = []
     for h in [url_user] + list(hints or []) + [h for h, _ in ig_watch.load_watchlist()]:
         h = (h or "").lstrip("@").lower()
         if h and h not in order:
             order.append(h)
-    explicit = bool(url_user or hints)
-    errors, tried = [], 0
+    first_err, tried = "", 0
     for h in order[:MAX_PAGES_TRIED]:
         tried += 1
         try:
-            m = _find(h, shortcode)
+            m = _find(h, code)
         except Exception as e:
-            errors.append(f"@{h}: {ig_watch._error_text(e)}")
+            if _permission_error(e):
+                return None, ("Instagram refuses the bot's app permission to read other pages (" + ig_watch._error_text(e) +
+                              "): it needs 'Advanced Access' through Meta App Review")
+            first_err = first_err or f"@{h}: {ig_watch._error_text(e)}"
             continue
         if m:
-            imgs = _images(m)
-            return {"username": m["username"], "caption": (m.get("caption") or "").strip(), "images": imgs,
+            return {"username": m["username"], "caption": (m.get("caption") or "").strip(), "images": _images(m),
                     "video": m.get("media_type") == "VIDEO", "permalink": m.get("permalink", "")}, ""
-    if explicit and errors and tried <= len((hints or [])) + 1:
-        return None, ("I could not read that page (" + errors[0] + "). It must be an Instagram business or creator account.")
-    return None, ("I could not find that post on the " + str(tried) + " pages I can read. Send it again with the page's handle "
-                  "after the link, for example:  update <link> @pagename  (the page must be a business or creator account, "
-                  "and the post one of its latest 50).")
+    why = f"the post is not among the latest {SCAN_LIMIT} posts of the {tried} pages checked"
+    return None, why + (f" ({first_err})" if first_err else "")
 
 
-def story_text(info: dict) -> str:
+def fetch(shortcode: str, url_user: str = "", hints=None):
+    """({'username','caption','images','video'}, note). The dict is None when the post could not be read; note says why."""
+    reasons = []
+    info, why = _embed(shortcode)
+    if info:
+        if not info.get("username"):
+            info["username"] = url_user or (hints[0] if hints else "") or "the page"
+        return info, ""
+    reasons.append(why)
+    info, why = _graph(shortcode, url_user, hints)
+    if info:
+        return info, ""
+    reasons.append(why)
+    return None, "; ".join(reasons)
+
+
+def story_text(info: dict, brief: str = "") -> str:
     """What the writer sees: the page, the caption with its @handles and #tags (handles are reused for cast and crew)."""
     return (f"Instagram post by @{info['username']}. Use this page as the poster credit (Poster: @{info['username']}) and "
-            f"keep the @handles written below for the people they name.\n\n{info['caption']}")
+            f"keep the @handles written below for the people they name.\n\n{info['caption']}\n"
+            + __import__("brief").block(brief))

@@ -19,6 +19,7 @@ import post_meta
 import meme_request
 import update_request
 import ig_link
+import brief
 import reel_request
 import tips
 
@@ -482,10 +483,14 @@ def _restyle_news(item_id: str, item: dict, kind: str, style: str, message: dict
 
 def _handle_ig_link(message: dict, store: dict, parsed: tuple) -> bool:
     """`update|meme|post <Instagram link>`: reads the post (caption + picture) and builds the draft with no screenshots."""
-    kind, style, code, url_user, hints = parsed
+    kind, style, code, url_user, hints, brief_txt = parsed
     info, note = ig_link.fetch(code, url_user, hints)
     if not info:
-        tg.send_text("\u26a0\ufe0f " + note)
+        store["open_req"] = {"kind": "ig_shot", "type": kind, "brief": brief_txt, "style": style, "ts": time.time(),
+                             "carousel": bool(message.get("_carousel"))}
+        tg.send_text("\u26a0\ufe0f I could not read that Instagram post: " + note + ".\n\n"
+                     "No problem: send a SCREENSHOT of the post now (photo only, no caption) and I'll continue as a "
+                     + kind.upper() + (" with your brief" if brief_txt else "") + ".")
         return False
     if not info["caption"]:
         tg.send_text(f"I found @{info['username']}'s post but it has no caption text to write from. "
@@ -498,7 +503,7 @@ def _handle_ig_link(message: dict, store: dict, parsed: tuple) -> bool:
                      "licensed music). I'll write the text now; then send the picture as ONE photo with no caption.")
     elif info["video"]:
         tg.send_text("That post is a video, so I'm using its cover frame as the picture.")
-    story = ig_link.story_text(info)
+    story = ig_link.story_text(info, brief_txt)
     if kind == "update":
         fields = update_request.write_from_text("", story)
         if not fields:
@@ -516,7 +521,9 @@ def _handle_ig_link(message: dict, store: dict, parsed: tuple) -> bool:
         text = ("meme: " + style if style else "meme:") + "\n" + top + "\n---\n" + bottom + "\n---\n" + desc
         msg = dict(message, text=text, caption=text)
         return meme_request.handle_meme_request(msg, store, ids[:4])
-    plain = dict(message, text="!" + info["caption"], caption="!" + info["caption"])
+    import brief as _brief
+    _tip = "!" + info["caption"] + _brief.block(brief_txt)
+    plain = dict(message, text=_tip, caption=_tip)
     before = set(store["items"])
     changed = tips.handle_tip(plain, store, None)
     new = [k for k in store["items"] if k not in before and store["items"][k].get("status") == "awaiting_image"]
@@ -553,14 +560,17 @@ def handle_message(message: dict, store: dict) -> bool:
     if reel_request.is_reel_request(text) and not message.get("reply_to_message"):
         return reel_request.handle_reel_request(message, store, file_ids)
     if meme_request.is_meme_request(text) and not message.get("reply_to_message"):
-        if file_ids and not meme_request.parse(text)[1]:
-            # just the word "meme" with a screenshot: write the meme text first, the photos come next
-            return meme_request.handle_meme_screenshot(message, store, file_ids[0])
+        _mb = bool(re.match(r"(?is)^\s*/?meme(?:@\w+)?\s*(?:\w+\s*)?[:\-]?\s*(?:brief|focus)\s*[:\-]", text))
+        if file_ids and (_mb or not meme_request.parse(text)[1]):
+            # just the word "meme" (optionally  brief: ...) with a screenshot: write the meme text first, the photos come next
+            return meme_request.handle_meme_screenshot(message, store, file_ids[0], brief.split(text)[1] if _mb else "")
         return meme_request.handle_meme_request(message, store, file_ids)
     if update_request.is_update_request(text) and not message.get("reply_to_message") and (file_ids or "---" in text):
         # UPDATE card (news card with 4 pointers): `update:` + one photo, or `update` + a screenshot
-        if file_ids and not update_request.parse(text)["headline"]:
-            return update_request.handle_update_screenshot(message, store, file_ids[0])
+        _ub = bool(re.match(r"(?is)^\s*/?update(?:@\w+)?\s*[:\-]?\s*(?:brief|focus)\s*[:\-]", text))
+        _rest, _b = brief.split(text) if _ub else (text, "")
+        if file_ids and not update_request.parse(_rest)["headline"]:
+            return update_request.handle_update_screenshot(message, store, file_ids[0], _b)
         return update_request.handle_update_request(message, store, file_ids)
     if file_ids and re.match(r"(?is)^\s*post\s*:\s*\S", text) and not message.get("reply_to_message"):
         # `post: your description` + photo(s): same as a photo with a caption (the explicit name for the photo post)
@@ -574,9 +584,10 @@ def handle_message(message: dict, store: dict) -> bool:
         tg.send_text("📝 Post text saved. Now send the picture as ONE photo with no caption" +
                      (" (several photos as one album for a carousel)." if message.get("_carousel") else "."))
         return True
-    if file_ids and re.fullmatch(r"(?i)\s*post\s*[:\-]?\s*", text) and not message.get("reply_to_message"):
-        # just the word "post" with a screenshot: write the post from it, the picture comes next
-        plain = dict(message)
+    _post_rest, _post_brief = brief.split(re.sub(r"(?i)^\s*post\s*[:\-]?\s*", "", text, count=1)) if re.match(r"(?i)^\s*post\b", text) else (None, "")
+    if file_ids and _post_rest == "" and not message.get("reply_to_message"):
+        # just the word "post" (optionally  brief: ...) with a screenshot: write the post from it, the picture comes next
+        plain = dict(message, _brief=_post_brief)
         plain["caption"] = plain["text"] = ""
         before = set(store["items"])
         changed = tips.handle_tip(plain, store, file_ids[0])
@@ -593,6 +604,22 @@ def handle_message(message: dict, store: dict) -> bool:
     _reply_to_draft = bool(_replied) and any(v.get("message_id") == _replied for v in store["items"].values())
     if file_ids and not text.strip() and not _reply_to_draft:
         req = store.get("open_req") or {}
+        if req.get("kind") == "ig_shot" and time.time() - req.get("ts", 0) < meme_request.OPEN_TTL:
+            store.pop("open_req", None)
+            if req["type"] == "update":
+                return update_request.handle_update_screenshot(message, store, file_ids[0], req.get("brief", ""))
+            if req["type"] == "meme":
+                return meme_request.handle_meme_screenshot(dict(message, **({"_carousel": True} if req.get("carousel") else {})),
+                                                           store, file_ids[0], req.get("brief", ""))
+            plain = dict(message, _brief=req.get("brief", ""))
+            plain["caption"] = plain["text"] = ""
+            before = set(store["items"])
+            changed = tips.handle_tip(plain, store, file_ids[0])
+            new = [k for k in store["items"] if k not in before and store["items"][k].get("status") == "awaiting_image"]
+            if new:
+                store["open_req"] = {"kind": "post", "item_id": new[0], "ts": time.time(), "carousel": bool(req.get("carousel"))}
+                changed = True
+            return changed
         if req.get("kind") == "post_text" and time.time() - req.get("ts", 0) < meme_request.OPEN_TTL:
             store.pop("open_req", None)
             ids = file_ids if req.get("carousel") else file_ids[:1]

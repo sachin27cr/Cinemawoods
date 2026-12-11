@@ -36,7 +36,7 @@ import config
 import deps
 import notify_telegram as tg
 
-PREFIX_RE = re.compile(r"(?is)^\s*(?:/update(?:@\w+)?\b|update(?:\s*\+\s*(?:photo|poster|image|picture))?(?=\s*(?::|\n|$)))\s*[:\-]?\s*")
+PREFIX_RE = re.compile(r"(?is)^\s*(?:/update(?:@\w+)?\b|update(?:\s*\+\s*(?:photo|poster|image|picture))?(?=\s*(?::|\n|$)|\s+(?:brief|focus)\s*[:\-]))\s*[:\-]?\s*")
 SPLIT_RE = re.compile(r"(?m)^\s*-{3,}\s*$")
 BULLET_RE = re.compile(r"^\s*(?:[-*•▪●]|\d{1,2}[.)])\s+")
 LANGS = ("TELUGU", "TAMIL", "KANNADA", "MALAYALAM", "HINDI", "BENGALI", "MARATHI", "PUNJABI")
@@ -239,7 +239,7 @@ def as_message(f: dict) -> str:
     return out
 
 
-def handle_update_screenshot(message: dict, store: dict, file_id: str) -> bool:
+def handle_update_screenshot(message: dict, store: dict, file_id: str, brief: str = "") -> bool:
     """`update` + a screenshot: write the card text, send it, then wait for the poster photo."""
     deps.ensure_pillow()
     data = tg.download_file(file_id)
@@ -251,7 +251,9 @@ def handle_update_screenshot(message: dict, store: dict, file_id: str) -> bool:
     f = None
     if b64:
         try:
-            f = _parse_shot(_call_gemini(SHOT_PROMPT, search=False, image_b64=b64))
+            import brief as _brief
+            f = _parse_shot(_call_gemini(SHOT_PROMPT.replace("Reply in exactly this form", _brief.block(brief) + "\nReply in exactly this form", 1),
+                                         search=False, image_b64=b64))
         except Exception as e:
             print(f"[WARN] Update screenshot step failed: {e}")
     if not f:

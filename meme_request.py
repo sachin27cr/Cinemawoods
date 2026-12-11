@@ -248,7 +248,7 @@ def write_from_text(headline: str, caption: str):
         return None
 
 
-def handle_meme_screenshot(message: dict, store: dict, file_id: str) -> bool:
+def handle_meme_screenshot(message: dict, store: dict, file_id: str, brief: str = "") -> bool:
     """`meme` + a screenshot: write the meme text (top, bottom, description), send it, then wait for the photos."""
     deps.ensure_pillow()
     data = tg.download_file(file_id)
@@ -260,7 +260,10 @@ def handle_meme_screenshot(message: dict, store: dict, file_id: str) -> bool:
     parsed = None
     if b64:
         try:
-            parsed = _parse_shot_meme(_call_gemini(SHOT_MEME_PROMPT, search=False, image_b64=b64))
+            import brief as _brief
+            parsed = _parse_shot_meme(_call_gemini(
+                SHOT_MEME_PROMPT.replace("Reply in exactly this form", _brief.block(brief) + "\nReply in exactly this form", 1),
+                search=False, image_b64=b64))
         except Exception as e:
             print(f"[WARN] Meme screenshot step failed: {e}")
     if not parsed:
