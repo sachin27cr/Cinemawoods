@@ -270,7 +270,7 @@ def handle_update_screenshot(message: dict, store: dict, file_id: str, brief: st
         print(f"Update text written from a screenshot: {f['headline'][:60]} (picture cut from the screenshot)")
         return build_from_open(message, store, ["file:" + pic]) or True
     tg.send_text("📰 UPDATE TEXT\n\n" + as_message(f) +
-                 "\n\nNow send the poster/photo (ONE photo, no caption). You'll get the finished card to approve.\n"
+                 "\n\nNow REPLY TO THIS MESSAGE with the poster/photo (ONE photo, no caption). You'll get the finished card to approve. A photo that is not a reply starts a new post.\n"
                  "To change any words, copy the text above, edit it and send it back as the CAPTION of the photo.")
     print(f"Update text written from a screenshot: {f['headline'][:60]}")
     return True
@@ -315,7 +315,7 @@ def handle_update_request(message: dict, store: dict, file_ids: list) -> bool:
     if not file_ids:
         # text first (too long for Telegram's 1024-character caption): keep it and wait for the poster photo
         store["open_req"] = {"kind": "update", "fields": f, "ts": time.time()}
-        tg.send_text("📰 Update text saved. Now send the poster as ONE photo with no caption - you'll get the finished card "
+        tg.send_text("📰 Update text saved. Now REPLY TO THIS MESSAGE with the poster as ONE photo, no caption - you'll get the finished card "
                      "to approve.")
         return True
     if len(file_ids) > 1:

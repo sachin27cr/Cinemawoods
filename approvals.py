@@ -504,7 +504,7 @@ def _post_from_shot(message: dict, store: dict, file_id: str, brief_txt: str = "
         return True
     store["open_req"] = {"kind": "post", "item_id": new[0], "ts": time.time(), "carousel": carousel}
     if carousel:
-        tg.send_text("Carousel post: now send the picture(s) as one album - the first becomes the card, "
+        tg.send_text("Carousel post: now REPLY TO THIS MESSAGE with the picture(s) as one album - the first becomes the card, "
                      "and all of them follow as swipe photos.")
     return True
 
@@ -609,7 +609,7 @@ def handle_message(message: dict, store: dict) -> bool:
         # keep it and wait for the picture
         store["open_req"] = {"kind": "post_text", "text": re.sub(r"(?is)^\s*post\s*:\s*", "", text, count=1).strip(),
                              "ts": time.time(), "carousel": bool(message.get("_carousel"))}
-        tg.send_text("📝 Post text saved. Now send the picture as ONE photo with no caption" +
+        tg.send_text("📝 Post text saved. Now REPLY TO THIS MESSAGE with the picture as ONE photo, no caption" +
                      (" (several photos as one album for a carousel)." if message.get("_carousel") else "."))
         return True
     _post_rest, _post_brief = brief.split(re.sub(r"(?i)^\s*post\s*[:\-]?\s*", "", text, count=1)) if re.match(r"(?i)^\s*post\b", text) else (None, "")
@@ -620,7 +620,15 @@ def handle_message(message: dict, store: dict) -> bool:
     _reply_to_draft = bool(_replied) and any(v.get("message_id") == _replied for v in store["items"].values())
     if file_ids and not text.strip() and not _reply_to_draft:
         req = store.get("open_req") or {}
-        if req.get("kind") == "ig_shot" and time.time() - req.get("ts", 0) < meme_request.OPEN_TTL:
+        # A waiting text (update / meme / post) takes ONLY a photo sent as a REPLY to its message; a fresh photo starts a
+        # new post instead, so an old request can never grab the next post's picture. The one exception is the
+        # screenshot the bot just asked for after it could not read an Instagram link (valid for 15 minutes).
+        if req and not message.get("reply_to_message"):
+            if not (req.get("kind") == "ig_shot" and time.time() - req.get("ts", 0) < 900):
+                print(f"Dropped the stale open request ({req.get('kind')}): a new photo arrived that is not a reply")
+                store.pop("open_req", None)
+                req = {}
+        if req.get("kind") == "ig_shot" and time.time() - req.get("ts", 0) < 900:
             store.pop("open_req", None)
             if req["type"] == "update":
                 return update_request.handle_update_screenshot(message, store, file_ids[0], req.get("brief", ""))

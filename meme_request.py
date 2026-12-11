@@ -284,7 +284,7 @@ def handle_meme_screenshot(message: dict, store: dict, file_id: str, brief: str 
         return build_from_open(message, store, ["file:" + pic]) or True
     tg.send_text("🖼 MEME TEXT\n\nTOP: " + _plain(top) + "\nBOTTOM: " + _plain(bottom) +
                  "\n\nPOST DESCRIPTION:\n" + desc +
-                 "\n\nNow send the photo(s) for the card - 1 to 4, as one album, with no caption. "
+                 "\n\nNow REPLY TO THIS MESSAGE with the photo(s) for the card - 1 to 4, as one album, no caption. "
                  "You'll get the finished meme to approve." +
                  ("\n\nIt will post as a carousel: the meme card first, then your original photo(s)."
                   if message.get("_carousel") else
@@ -324,7 +324,7 @@ def handle_meme_request(message: dict, store: dict, file_ids: list) -> bool:
         # text first (too long for Telegram's 1024-character caption): keep it and wait for the photos
         store["open_req"] = {"kind": "meme", "top": top, "bottom": bottom, "caption": caption, "style": style,
                              "ts": time.time(), "carousel": bool(message.get("_carousel"))}
-        tg.send_text("🖼 Meme text saved. Now send the photo(s) - 1 to 4, as one album, with no caption.")
+        tg.send_text("🖼 Meme text saved. Now REPLY TO THIS MESSAGE with the photo(s) - 1 to 4, as one album, no caption.")
         return True
 
     deps.ensure_pillow()
