@@ -48,6 +48,7 @@ HELP = (
     "• Forwarding a post from a channel works too.\n"
     "• Share an Instagram post link (Share → Telegram). I try to read its caption and picture; if Instagram blocks me, "
     "send the link together with the caption text.\n"
+    "• Fastest: send  update <Instagram link>,  meme <link>  or  post <link>  (post+photo <link> adds the original photos as swipe slides). I read the post's caption and picture myself and send the finished draft. If I can't find the page, add its handle: update <link> @pagename.\n"
     "• Start with ! (for example: !Spirit teaser out today) to post something I could not fully verify.\n"
     "• News arrives as TEXT. Reply to the story message with the picture you want and I'll build the post (headline on "
     "the picture, description below) for your Approve. Caption your reply  poster:  to keep the picture untouched. "

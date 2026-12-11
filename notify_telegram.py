@@ -176,6 +176,21 @@ def download_file(file_id: str):
     """Downloads a file you sent to the bot. Returns bytes, or None on failure (the reason is left in LAST_ERROR)."""
     global LAST_ERROR
     LAST_ERROR = ""
+    if str(file_id).startswith("url:"):      # a picture link from an Instagram post (see ig_link.py), not a Telegram file
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(file_id[4:], headers={"User-Agent": "Mozilla/5.0 (CinemaWoodsBot)"})
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    data = resp.read()
+                if data:
+                    return data
+                LAST_ERROR = "download: empty file"
+            except urllib.error.HTTPError as e:
+                LAST_ERROR = f"download: HTTP {e.code}"
+            except Exception as e:
+                LAST_ERROR = f"download: {type(e).__name__}"
+            time.sleep(2 * (attempt + 1))
+        return None
     path = None
     for attempt in range(3):
         res = _call("getFile", {"file_id": file_id})

@@ -18,6 +18,7 @@ import pending
 import post_meta
 import meme_request
 import update_request
+import ig_link
 import reel_request
 import tips
 
@@ -479,6 +480,55 @@ def _restyle_news(item_id: str, item: dict, kind: str, style: str, message: dict
     return changed
 
 
+def _handle_ig_link(message: dict, store: dict, parsed: tuple) -> bool:
+    """`update|meme|post <Instagram link>`: reads the post (caption + picture) and builds the draft with no screenshots."""
+    kind, style, code, url_user, hints = parsed
+    info, note = ig_link.fetch(code, url_user, hints)
+    if not info:
+        tg.send_text("\u26a0\ufe0f " + note)
+        return False
+    if not info["caption"]:
+        tg.send_text(f"I found @{info['username']}'s post but it has no caption text to write from. "
+                     "Send it as a screenshot with the word " + kind + " instead.")
+        return False
+    ids = ["url:" + u for u in info["images"]]
+    print(f"Instagram link: @{info['username']} {code} -> {kind}, {len(ids)} picture(s)")
+    if not ids:
+        tg.send_text("I read the caption, but the post has no picture I can download (Instagram hides it for some reels with "
+                     "licensed music). I'll write the text now; then send the picture as ONE photo with no caption.")
+    elif info["video"]:
+        tg.send_text("That post is a video, so I'm using its cover frame as the picture.")
+    story = ig_link.story_text(info)
+    if kind == "update":
+        fields = update_request.write_from_text("", story)
+        if not fields:
+            tg.send_text("I couldn't write the update card just now (Gemini is busy). Please send the link again in a minute.")
+            return False
+        text = update_request.as_message(fields)
+        msg = dict(message, text=text, caption=text)
+        return update_request.handle_update_request(msg, store, ids[:1])
+    if kind == "meme":
+        written = meme_request.write_from_text("", story)
+        if not written:
+            tg.send_text("I couldn't write the meme text just now (Gemini is busy). Please send the link again in a minute.")
+            return False
+        top, bottom, desc = written
+        text = ("meme: " + style if style else "meme:") + "\n" + top + "\n---\n" + bottom + "\n---\n" + desc
+        msg = dict(message, text=text, caption=text)
+        return meme_request.handle_meme_request(msg, store, ids[:4])
+    plain = dict(message, text="!" + info["caption"], caption="!" + info["caption"])
+    before = set(store["items"])
+    changed = tips.handle_tip(plain, store, None)
+    new = [k for k in store["items"] if k not in before and store["items"][k].get("status") == "awaiting_image"]
+    if not new:
+        return changed
+    if ids:
+        return _apply_image(new[0], store["items"][new[0]], ids[0], "",
+                            extra_ids=ids if message.get("_carousel") and len(ids) > 1 else None) or True
+    store["open_req"] = {"kind": "post", "item_id": new[0], "ts": time.time(), "carousel": bool(message.get("_carousel"))}
+    return True
+
+
 def handle_message(message: dict, store: dict) -> bool:
     """Your messages: a reply with an image to a draft's picture swaps in that poster;
     anything else is a new story tip (see tips.py). Returns True if pending.json changed."""
@@ -494,6 +544,11 @@ def handle_message(message: dict, store: dict) -> bool:
             key = "text" if message.get("text") else "caption"
             message[key] = new_text
             text = new_text
+
+    if not message.get("reply_to_message") and not file_ids:
+        _igp = ig_link.parse(text)
+        if _igp:
+            return _handle_ig_link(message, store, _igp)
 
     if reel_request.is_reel_request(text) and not message.get("reply_to_message"):
         return reel_request.handle_reel_request(message, store, file_ids)
