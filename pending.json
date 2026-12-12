@@ -2153,15 +2153,18 @@
       "caption": "HAPPY BIRTHDAY THALAIVAR\n\nWishing the one and only superstar a very happy birthday on December 12, 2026, with a special poster from the Dharman team.\n\nDrop your birthday wishes for Thalaivar in the comments and tag a Rajini fan!\n\n#HappyBirthdayThalaivar #Rajinikanth #Thalaivar #Dharman #KollywoodUpdates",
       "image": "graphics/d73263c023.jpg",
       "src_image": "",
-      "status": "pending",
+      "status": "posted",
       "message_id": 3339,
       "created_ts": 1797051460.929915,
-      "posted": {},
+      "posted": {
+        "facebook": "1228768816996547_122136725043475388",
+        "instagram": "18196758928408213",
+        "threads": "17961458232295099"
+      },
       "threads_text": "HAPPY BIRTHDAY THALAIVAR\n\nWishing the one and only superstar a very happy birthday on December 12, 2026, with a special poster from the Dharman team.\n\nDrop your birthday wishes for Thalaivar in the comments and tag a Rajini fan!\n\n#HappyBirthdayThalaivar"
     }
   },
   "done_updates": [
-    530305627,
     530305628,
     530305629,
     530305630,
@@ -2170,7 +2173,7 @@
     530305633,
     530305634,
     530305635,
-    530305533,
+    530305534,
     530305246,
     530305247,
     530305248,
@@ -2203,8 +2206,8 @@
     530304761,
     530305276,
     530304765,
-    530304766,
     530305278,
+    530304766,
     530305280,
     530305281,
     530304768,
@@ -2458,9 +2461,10 @@
     530305530,
     530305531,
     530305532,
+    530305533,
     530305526,
-    530305534,
-    530305535
+    530305535,
+    530305636
   ],
   "last_batch_ts": 1797049918.7731383,
   "albums_done": {
