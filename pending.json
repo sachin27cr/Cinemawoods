@@ -2144,18 +2144,31 @@
         "threads": "18234763273327073"
       },
       "threads_text": "HAPPY BIRTHDAY THALAIVAR\n\nWishing the one and only superstar a very happy birthday on December 12, 2026, with a special poster from the Dharman team.\n\nDrop your birthday wishes for Thalaivar in the comments and tag a Rajini fan!\n\n#HappyBirthdayThalaivar"
+    },
+    "d73263c023": {
+      "title": "Happy Birthday Thalaivar! Superstar Rajinikanth turns 76 on December 12, 2026, after 51 years in cinema",
+      "headline": "Happy Birthday Thalaivar! Superstar Rajinikanth turns 76 on December 12, 2026, after 51 years in cinema",
+      "link": "",
+      "source": "Your meme",
+      "caption": "HAPPY BIRTHDAY THALAIVAR\n\nWishing the one and only superstar a very happy birthday on December 12, 2026, with a special poster from the Dharman team.\n\nDrop your birthday wishes for Thalaivar in the comments and tag a Rajini fan!\n\n#HappyBirthdayThalaivar #Rajinikanth #Thalaivar #Dharman #KollywoodUpdates",
+      "image": "graphics/d73263c023.jpg",
+      "src_image": "",
+      "status": "pending",
+      "message_id": 3339,
+      "created_ts": 1797051460.929915,
+      "posted": {},
+      "threads_text": "HAPPY BIRTHDAY THALAIVAR\n\nWishing the one and only superstar a very happy birthday on December 12, 2026, with a special poster from the Dharman team.\n\nDrop your birthday wishes for Thalaivar in the comments and tag a Rajini fan!\n\n#HappyBirthdayThalaivar"
     }
   },
   "done_updates": [
-    530305625,
-    530305626,
     530305627,
     530305628,
     530305629,
     530305630,
     530305631,
     530305632,
-    530305531,
+    530305633,
+    530305532,
     530305246,
     530305247,
     530305248,
@@ -2188,8 +2201,8 @@
     530304761,
     530305276,
     530304765,
-    530304766,
     530305278,
+    530304766,
     530305280,
     530305281,
     530304768,
@@ -2441,12 +2454,13 @@
     530305528,
     530305529,
     530305530,
+    530305531,
     530305526,
-    530305532,
     530305533,
     530305534,
     530305535,
-    530305633
+    530305634,
+    530305635
   ],
   "last_batch_ts": 1797049918.7731383,
   "albums_done": {
@@ -2454,6 +2468,7 @@
     "14375861683483181": 1796982788.4077625,
     "14375884344544509": 1796985641.8654943,
     "14375885871150773": 1796985748.7356107,
-    "14376404405312053": 1797050649.5985825
+    "14376404405312053": 1797050649.5985825,
+    "14376410863527445": 1797051455.6786456
   }
 }
