@@ -63,7 +63,7 @@ def parse(text: str):
     return style, top, bottom, caption
 
 
-FLAG_RE = re.compile(r"(?i)\+\s*(?:photos?|originals?|orig|images?|pics?)\b")
+FLAG_RE = re.compile(r"(?i)\+\s*(?:photos?|posters|originals?|orig|images?|pics?)\b")
 
 
 def split_flag(text: str):
@@ -73,11 +73,12 @@ def split_flag(text: str):
     first, sep, rest = text.partition("\n")
     if not FLAG_RE.search(first):
         return text, False
-    is_meme = bool(MEME_PREFIX_RE.match(first)) or bool(re.match(r"(?i)^\s*(?:/post(?:@\w+)?|post)\s*(?:\+|[:\-]|$)", first))
+    is_meme = bool(MEME_PREFIX_RE.match(first)) or bool(re.match(r"(?i)^\s*(?:/post(?:@\w+)?|post)\s*(?:\+|[:\-]|$)", first)) \
+        or bool(re.match(r"(?i)^\s*(?:/update(?:@\w+)?|update)\s*(?:\+\s*posters\b|[:\-]|$)", first) and re.search(r"(?i)\+\s*posters\b", first))
     if not (is_meme or FLAG_RE.sub("", first).strip(" :-\t") == ""):
         return text, False  # a +photo somewhere in a normal sentence: leave it alone
     first = re.sub(r"\s{2,}", " ", FLAG_RE.sub("", first)).rstrip()
-    first = re.sub(r"(?i)^(\s*(?:/meme(?:@\w+)?|meme|/post(?:@\w+)?|post))\s*(?=[:\-]|$)", r"\1", first)
+    first = re.sub(r"(?i)^(\s*(?:/meme(?:@\w+)?|meme|/post(?:@\w+)?|post|/update(?:@\w+)?|update))\s*(?=[:\-]|$)", r"\1", first)
     return (first + sep + rest).strip(), True
 
 

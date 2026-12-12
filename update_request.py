@@ -60,7 +60,9 @@ HELP = (
     "your own post description (optional)\n\n"
     "*words* turn gold. The first line (tag | language) and the last two parts are optional.\n"
     "• Or send the word  update  with a SCREENSHOT of the news: I write all of this from it, then you send ONLY the "
-    "poster photo (no caption) and get the finished card to approve."
+    "poster photo (no caption) and get the finished card to approve.\n"
+    "• Want the actual posters posted too? Add  +posters  to the first line (update +posters:  or  update +posters brief: ...). "
+    "Send the posters as ONE album (up to 9): the card is slide 1 (built from the first poster), then every poster follows as a swipe slide."
 )
 
 
@@ -260,8 +262,8 @@ def handle_update_screenshot(message: dict, store: dict, file_id: str, brief: st
         tg.send_text("I couldn't read film news text in that screenshot. Please send a clearer one with the word  update  "
                      "in the caption, or write the post yourself in the  update:  format (send  update:  alone to see it).")
         return False
-    store["open_req"] = {"kind": "update", "fields": f, "ts": time.time()}
-    pic = shot_pic(data)
+    store["open_req"] = {"kind": "update", "fields": f, "ts": time.time(), "carousel": bool(message.get("_carousel"))}
+    pic = "" if message.get("_carousel") else shot_pic(data)
     if pic:
         tg.send_text("📰 UPDATE TEXT\n\n" + as_message(f) +
                      "\n\nI cut the picture out of your screenshot (Instagram's icons removed) and I'm building the card now. "
@@ -270,7 +272,7 @@ def handle_update_screenshot(message: dict, store: dict, file_id: str, brief: st
         print(f"Update text written from a screenshot: {f['headline'][:60]} (picture cut from the screenshot)")
         return build_from_open(message, store, ["file:" + pic]) or True
     tg.send_text("📰 UPDATE TEXT\n\n" + as_message(f) +
-                 "\n\nNow REPLY TO THIS MESSAGE with the poster/photo (ONE photo, no caption). You'll get the finished card to approve. A photo that is not a reply starts a new post.\n"
+                 "\n\nNow REPLY TO THIS MESSAGE with the poster/photo " + ("(send ALL the posters as one album, no caption: the card first, then every poster as a swipe slide). " if message.get("_carousel") else "(ONE photo, no caption). ") + "You'll get the finished card to approve. A photo that is not a reply starts a new post.\n"
                  "To change any words, copy the text above, edit it and send it back as the CAPTION of the photo.")
     print(f"Update text written from a screenshot: {f['headline'][:60]}")
     return True
@@ -299,6 +301,7 @@ def build_from_open(message: dict, store: dict, file_ids: list) -> bool:
     req = open_update(store)
     msg = dict(message)
     msg["caption"] = msg["text"] = as_message(req["fields"])
+    msg["_carousel"] = bool(message.get("_carousel") or req.get("carousel"))
     changed = handle_update_request(msg, store, file_ids)
     if changed:
         store.pop("open_req", None)
@@ -314,12 +317,15 @@ def handle_update_request(message: dict, store: dict, file_ids: list) -> bool:
         return False
     if not file_ids:
         # text first (too long for Telegram's 1024-character caption): keep it and wait for the poster photo
-        store["open_req"] = {"kind": "update", "fields": f, "ts": time.time()}
-        tg.send_text("📰 Update text saved. Now REPLY TO THIS MESSAGE with the poster as ONE photo, no caption - you'll get the finished card "
-                     "to approve.")
+        store["open_req"] = {"kind": "update", "fields": f, "ts": time.time(), "carousel": bool(message.get("_carousel"))}
+        tg.send_text("📰 Update text saved. Now REPLY TO THIS MESSAGE with the poster photo(s), no caption - " +
+                     ("send ALL the posters as one album: the card comes first and every poster follows as a swipe slide."
+                      if message.get("_carousel") else "ONE photo is used for the card") + ". You'll get the finished card to approve.")
         return True
-    if len(file_ids) > 1:
-        tg.send_text("An UPDATE card shows one picture - I used the first one.")
+    carousel = bool(message.get("_carousel"))
+    if len(file_ids) > 1 and not carousel:
+        tg.send_text("An UPDATE card shows one picture - I used the first one. (Add  +posters  to the caption to post all your "
+                     "pictures as swipe slides after the card.)")
 
     deps.ensure_pillow()
     import update_card
@@ -344,6 +350,12 @@ def handle_update_request(message: dict, store: dict, file_ids: list) -> bool:
                                      footer=f["footer"])
         from graphic_gen import save_source_copy
         save_source_copy(raw, src_path)
+        if carousel:
+            import meme_request
+            extras = meme_request.make_extras(item_id, file_ids)
+            if extras:
+                from graphic_gen import add_swipe_hint
+                add_swipe_hint(out_path)
     except Exception as e:
         print(f"[ERROR] Update card failed: {e}")
         tg.send_text(f"⚠️ I couldn't build the update card: {str(e)[:250]}")
@@ -353,6 +365,8 @@ def handle_update_request(message: dict, store: dict, file_ids: list) -> bool:
             os.remove(raw)
         except OSError:
             pass
+    if not carousel:
+        extras = []
 
     post_text = f["caption"] or _write_description(f) or _auto_caption(f)
     try:
@@ -362,7 +376,7 @@ def handle_update_request(message: dict, store: dict, file_ids: list) -> bool:
         print(f"[WARN] Update Threads text failed ({type(e).__name__}); cutting the caption")
         threads = post_text[:config.THREADS_MAX_CHARS].rsplit(" ", 1)[0]
     import post_meta
-    message_id = tg.send_draft(out_path, item_id, post_text, "Update card", "",
+    message_id = tg.send_draft(out_path, item_id, post_text, "Update card" + (f" · carousel: card + {len(extras)} poster(s)" if extras else ""), "",
                                threads if post_meta.threads_configured() else "")
     if not message_id:
         tg.send_text(f"The post was ready but Telegram would not take it ({tg.LAST_ERROR or 'no reason given'}). "
@@ -374,5 +388,7 @@ def handle_update_request(message: dict, store: dict, file_ids: list) -> bool:
         "status": "pending", "message_id": message_id, "created_ts": time.time(), "posted": {},
         "threads_text": threads,
     }
+    if extras:
+        store["items"][item_id]["extra_images"] = extras
     print(f"Update draft created: {f['headline'][:60]}")
     return True
