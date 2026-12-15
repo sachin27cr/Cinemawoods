@@ -1929,11 +1929,37 @@
       "created_ts": 1797353887.5059745,
       "posted": {},
       "threads_text": "📰 UPDATE TEXT\n\nupdate: UPDATE\n*Prabhas* Starrer *Fauzi* Directed By Hanu Raghavapudi Announces *14th April 2027* Release Date\n---\nWorldwide Release | 14th April 2027\n---\nPrabhas returns as a lone warrior in a battle-scarred battlefield, ready to unleash his intense fiery action in Fauzi.\nDirected by Hanu Raghavapudi, this highly anticipated project is officially locked for a grand worldwide theatrical release.\n---\n\n#Prabhas"
+    },
+    "db333233f2": {
+      "title": "Fauzi, Starring Prabhas, Sets 14th April 2027 Release Date",
+      "headline": "Fauzi, Starring Prabhas, Sets 14th April 2027 Release Date",
+      "link": "",
+      "source": "Your update",
+      "caption": "FAUZI NEW RELEASE DATE ANNOUNCED\nThe Prabhas starrer directed by Hanu Raghavapudi is arriving in theaters worldwide on a brand new date. Fans can look forward to this major action film in 2027.\nDrop your thoughts on this announcement in the comments below.\n#Fauzi #Prabhas #HanuRaghavapudi #TSeries #MythriMovieMakers",
+      "image": "graphics/db333233f2.jpg",
+      "src_image": "graphics/db333233f2-src.jpg",
+      "status": "pending",
+      "message_id": 3497,
+      "created_ts": 1797354924.943956,
+      "posted": {},
+      "threads_text": "FAUZI NEW RELEASE DATE ANNOUNCED\nThe Prabhas starrer directed by Hanu Raghavapudi is arriving in theaters worldwide on a brand new date. Fans can look forward to this major action film in 2027.\nDrop your thoughts on this announcement in the comments below.\n\n#Fauzi"
+    },
+    "3d2f801a51": {
+      "title": "UV Creations Teases Rebel Star's Next Project With New Poster",
+      "headline": "UV Creations Teases Rebel Star's Next Project With New Poster",
+      "link": "",
+      "source": "Your update",
+      "caption": "UV CREATIONS TEASES REBEL STAR PROJECT\nProduction house UV Creations has released a mysterious space-themed teaser poster on Instagram. Fans can expect an official update regarding Rebel Star's next venture tomorrow morning.\nWhat are your thoughts on this announcement?\n\n#RebelStar #UVCreations #Tollywood #NewProject",
+      "image": "graphics/3d2f801a51.jpg",
+      "src_image": "graphics/3d2f801a51-src.jpg",
+      "status": "pending",
+      "message_id": 3499,
+      "created_ts": 1797354943.5615711,
+      "posted": {},
+      "threads_text": "UV CREATIONS TEASES REBEL STAR PROJECT\nProduction house UV Creations has released a mysterious space-themed teaser poster on Instagram. Fans can expect an official update regarding Rebel Star's next venture tomorrow morning.\nWhat are your thoughts on this announcement?\n\n#RebelStar"
     }
   },
   "done_updates": [
-    530305640,
-    530305641,
     530305642,
     530305645,
     530305646,
@@ -2231,7 +2257,9 @@
     530305532,
     530305533,
     530305534,
-    530305535
+    530305535,
+    530305653,
+    530305654
   ],
   "last_batch_ts": 1797345133.4323833,
   "albums_done": {}
