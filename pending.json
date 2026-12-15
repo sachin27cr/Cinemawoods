@@ -1938,10 +1938,14 @@
       "caption": "FAUZI NEW RELEASE DATE ANNOUNCED\nThe Prabhas starrer directed by Hanu Raghavapudi is arriving in theaters worldwide on a brand new date. Fans can look forward to this major action film in 2027.\nDrop your thoughts on this announcement in the comments below.\n#Fauzi #Prabhas #HanuRaghavapudi #TSeries #MythriMovieMakers",
       "image": "graphics/db333233f2.jpg",
       "src_image": "graphics/db333233f2-src.jpg",
-      "status": "pending",
+      "status": "posted",
       "message_id": 3497,
       "created_ts": 1797354924.943956,
-      "posted": {},
+      "posted": {
+        "facebook": "1228768816996547_122137516881475388",
+        "instagram": "18111847223203398",
+        "threads": "17926093629236297"
+      },
       "threads_text": "FAUZI NEW RELEASE DATE ANNOUNCED\nThe Prabhas starrer directed by Hanu Raghavapudi is arriving in theaters worldwide on a brand new date. Fans can look forward to this major action film in 2027.\nDrop your thoughts on this announcement in the comments below.\n\n#Fauzi"
     },
     "3d2f801a51": {
@@ -1952,16 +1956,18 @@
       "caption": "UV CREATIONS TEASES REBEL STAR PROJECT\nProduction house UV Creations has released a mysterious space-themed teaser poster on Instagram. Fans can expect an official update regarding Rebel Star's next venture tomorrow morning.\nWhat are your thoughts on this announcement?\n\n#RebelStar #UVCreations #Tollywood #NewProject",
       "image": "graphics/3d2f801a51.jpg",
       "src_image": "graphics/3d2f801a51-src.jpg",
-      "status": "pending",
+      "status": "posted",
       "message_id": 3499,
       "created_ts": 1797354943.5615711,
-      "posted": {},
+      "posted": {
+        "facebook": "1228768816996547_122137517043475388",
+        "instagram": "17918688792283159",
+        "threads": "18084014360726533"
+      },
       "threads_text": "UV CREATIONS TEASES REBEL STAR PROJECT\nProduction house UV Creations has released a mysterious space-themed teaser poster on Instagram. Fans can expect an official update regarding Rebel Star's next venture tomorrow morning.\nWhat are your thoughts on this announcement?\n\n#RebelStar"
     }
   },
   "done_updates": [
-    530305642,
-    530305645,
     530305646,
     530305647,
     530305648,
@@ -1969,6 +1975,8 @@
     530305650,
     530305651,
     530305652,
+    530305653,
+    530305654,
     530305246,
     530305247,
     530305248,
@@ -1982,8 +1990,8 @@
     530305256,
     530305257,
     530304746,
-    530305258,
     530305259,
+    530305258,
     530305260,
     530305261,
     530305262,
@@ -2258,8 +2266,8 @@
     530305533,
     530305534,
     530305535,
-    530305653,
-    530305654
+    530305655,
+    530305656
   ],
   "last_batch_ts": 1797345133.4323833,
   "albums_done": {}
