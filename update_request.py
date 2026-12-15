@@ -43,7 +43,7 @@ LANGS = ("TELUGU", "TAMIL", "KANNADA", "MALAYALAM", "HINDI", "BENGALI", "MARATHI
 OPEN_TTL = 6 * 3600
 
 HELP = (
-    "To make an UPDATE post (news card with 4 pointers):\n"
+    "To make an UPDATE post (news card with 1-4 pointers; 1-2 pointers gives a bigger poster):\n"
     "• Send ONE photo (the poster) with a caption like this (if the text is longer than Telegram's 1024-character caption limit,\n  send the text as a normal message first, then the photo with no caption):\n\n"
     "update: award | kannada\n"
     "BAATHA, produced by *Dheekshith Shetty*, wins *Best Debut Film* at IFFA\n"
@@ -162,8 +162,10 @@ Rules:
 - TAG: one short word for the story type (UPDATE, AWARD, BOX OFFICE, OTT, TRAILER, ANNOUNCED).
 - LANG: Telugu, Tamil, Kannada or Malayalam (or Hindi); leave empty if unclear.
 - STRIP_LEFT: 2-4 word label. STRIP_RIGHT: the key fact (date, number, award), 2-5 words.
-- P1..P4: exactly four pointers, each 12-22 words, EXCITING and interesting for fans (a twist, a quote, a record, what
-  makes it special). Never bare fact-reporting or a cast list. Only facts from the image.
+- P1 and P2: two pointers, each 12-24 words, about the NEWS ITSELF: what was announced or changed (earlier date vs new
+  date, who announced it, what happens next, a quote, a record). Never describe the poster or its artwork, and no cast
+  list or generic hype ("promises an unforgettable experience"). Only facts from the image.
+  P3 and P4: leave EMPTY unless the image holds two more real, specific news facts; never pad.
 - CREDIT: "Poster: <handle or name if visible>" or empty. FOOTER: an engagement question for fans.
 - DESCRIPTION: 480 characters or fewer in total, plain text: line 1 a heading in CAPS, then 2 short sentences that do
   not repeat the pointers, then a line asking fans to comment, a blank line and at most 5 hashtags (never #CinemaWoods).
@@ -202,7 +204,7 @@ def _parse_shot(reply: str):
          "strip_left": get("STRIP_LEFT"), "strip_right": get("STRIP_RIGHT"),
          "pointers": [p for p in (get("P1"), get("P2"), get("P3"), get("P4")) if p],
          "credit": get("CREDIT"), "footer": get("FOOTER"), "caption": desc}
-    if len(f["headline"]) < 15 or len(f["pointers"]) < 3 or not f["strip_right"]:
+    if len(f["headline"]) < 15 or len(f["pointers"]) < 1 or not f["strip_right"]:
         return None
     if not (60 <= len(desc) <= 500):
         f["caption"] = ""

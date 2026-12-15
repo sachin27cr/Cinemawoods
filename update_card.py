@@ -88,12 +88,15 @@ def make_update_card(out_path, poster_path, headline, strip_left, strip_right, p
     if lang:
         d.text((W - PAD, 75), lang.upper(), font=body(22), fill=TXT2, anchor="rm")
 
-    # --- headline: biggest Anton size that fits in 3 lines
+    pts = [p for p in pointers if p.strip()][:5]
+    big = 1 <= len(pts) <= 2          # little to say: give the poster the space (bigger poster, 2-line headline)
+
+    # --- headline: biggest Anton size that fits in 3 lines (2 lines in big-poster mode)
     toks = meme_card._tokens(headline)
-    for size in range(92, 55, -2):
+    for size in range(80 if big else 92, 55, -2):
         hf = anton(size)
         lines = _wrap_tokens(d, toks, hf, W - 2 * PAD)
-        if len(lines) <= 3:
+        if len(lines) <= (2 if big else 3):
             break
     y = 150
     for ln in lines:
@@ -104,7 +107,7 @@ def make_update_card(out_path, poster_path, headline, strip_left, strip_right, p
         y += int(size * 1.09)
 
     # --- gold strip
-    sy, sh = y + 22, 90
+    sy, sh = y + (26 if big else 22), (76 if big else 90)
     d.rounded_rectangle((PAD, sy, W - PAD, sy + sh), 16, fill=GOLD)
     lf = body(22, True)
     left = (strip_left or "").upper()
@@ -118,9 +121,9 @@ def make_update_card(out_path, poster_path, headline, strip_left, strip_right, p
     d.text((W - PAD - 32, sy + sh // 2), right, font=rf, fill=BG, anchor="rm")
 
     # --- poster (whole, no crop) on the left
-    top = sy + sh + 34
-    ph = H - top - 120
-    pw = 540
+    top = sy + sh + (26 if big else 34)
+    ph = H - top - (88 if big else 120)
+    pw = 660 if big else 540
     c = ImageOps.exif_transpose(Image.open(poster_path)).convert("RGB")
     s = min(pw / c.width, ph / c.height)          # fit inside the box; never crop
     c = c.resize((max(1, int(c.width * s)), max(1, int(c.height * s))), Image.LANCZOS)
@@ -129,11 +132,10 @@ def make_update_card(out_path, poster_path, headline, strip_left, strip_right, p
     d.rectangle((PAD, top, PAD + c.width, top + c.height), outline=EDGE, width=2)
 
     # --- pointers on the right (size shrinks until they all fit)
-    tx = PAD + pw + 48
+    tx = PAD + pw + (44 if big else 48)
     mw = W - PAD - tx
-    pts = [p for p in pointers if p.strip()][:5]
     avail_h = ph - 60
-    for fs in range(29, 19, -1):
+    for fs in range(34 if big else 29, 19, -1):
         pf = body(fs)
         lh = int(fs * 1.28)
         wrapped = [_wrap_text(d, p, pf, mw) for p in pts]
