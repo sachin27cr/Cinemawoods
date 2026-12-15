@@ -1858,10 +1858,24 @@
       "message_id": 3447,
       "created_ts": 1797323528.9622037,
       "posted": {}
+    },
+    "12f3af8053": {
+      "title": "Prabhas and Hanu Raghavapudi film Fauzi gets a new release date",
+      "headline": "Prabhas and Hanu Raghavapudi film Fauzi gets a new release date",
+      "link": "",
+      "source": "Your tip",
+      "caption": "Rebel Star Prabhas is teaming up with director Hanu Raghavapudi for the upcoming action drama Fauzi, which has officially locked a new theatrical release date. T-Series and Mythri Movie Makers have jointly announced that the pan-India project will arrive in cinemas worldwide on 14th April 2027. The high-budget venture features music composed by Vishal Chandrasekhar and is billed as a story about a battalion that fights alone. Fans of Telugu cinema and Tollywood can now mark their calendars for this major cinematic event. Further updates regarding the remaining cast and shooting schedules are expected to be revealed by the makers soon.\n\n#Fauzi #Prabhas #Tollywood #ReleaseDate",
+      "image": "graphics/12f3af8053-p31942.jpg",
+      "src_image": "graphics/12f3af8053-src.jpg",
+      "article_image": "",
+      "status": "pending",
+      "message_id": 3456,
+      "created_ts": 1797331939.9796364,
+      "posted": {},
+      "threads_text": "Rebel Star Prabhas is teaming up with director Hanu Raghavapudi for the upcoming action drama Fauzi, which has officially locked a new theatrical release date. T-Series and Mythri Movie Makers have jointly announced that the pan-India project will arrive in cinemas worldwide on 14th April 2027. The high-budget venture features music composed by Vishal Chandrasekhar and is billed as a story about a battalion that fights alone.\n\n#Fauzi"
     }
   },
   "done_updates": [
-    530305634,
     530305635,
     530305636,
     530305637,
@@ -1870,7 +1884,8 @@
     530305640,
     530305641,
     530305642,
-    530305440,
+    530305645,
+    530305436,
     530305246,
     530305247,
     530305248,
@@ -2064,12 +2079,12 @@
     530305433,
     530305438,
     530304774,
+    530305440,
     530304920,
     530304921,
     530305441,
     530304930,
     530305437,
-    530305436,
     530304926,
     530305443,
     530305445,
@@ -2160,7 +2175,7 @@
     530305533,
     530305534,
     530305535,
-    530305645
+    530305646
   ],
   "last_batch_ts": 1797323528.9622078,
   "albums_done": {}
