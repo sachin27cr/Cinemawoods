@@ -1902,10 +1902,23 @@
       "created_ts": 1797336225.6210868,
       "posted": {},
       "threads_text": "HEADLINE: A new date. The same rebel. 14TH APRIL 2027 worldwide release for Fauzi. Ready for the fire to fight?\n\nT-Series Films presents the upcoming movie Fauzi starring Prabhas in and as the lead character. The film is directed by Hanu Raghavapudi.\n\nFans can now mark their calendars as the worldwide theatrical release is locked for 14th April 2027.\n\n#Fauzi"
+    },
+    "8c73fc2046": {
+      "title": "Prabhas Starrer Fauzi Directed By Hanu Raghavapudi Announces 14th April 2027 Release Date",
+      "headline": "Prabhas Starrer Fauzi Directed By Hanu Raghavapudi Announces 14th April 2027 Release Date",
+      "link": "",
+      "source": "Your update",
+      "caption": "PRABHAS AS THE ULTIMATE WARRIOR\nThe official poster reveals a gripping new release date for the much awaited Fauzi. Share your excitement for this epic action drama in the comments below.\n\n#Prabhas #Fauzi #HanuRaghavapudi #MythriMovieMakers #TSeries",
+      "image": "graphics/8c73fc2046.jpg",
+      "src_image": "graphics/8c73fc2046-src.jpg",
+      "status": "pending",
+      "message_id": 3476,
+      "created_ts": 1797336285.230932,
+      "posted": {},
+      "threads_text": "PRABHAS AS THE ULTIMATE WARRIOR\nThe official poster reveals a gripping new release date for the much awaited Fauzi. Share your excitement for this epic action drama in the comments below.\n\n#Prabhas"
     }
   },
   "done_updates": [
-    530305637,
     530305638,
     530305639,
     530305640,
@@ -1914,7 +1927,8 @@
     530305645,
     530305646,
     530305647,
-    530305450,
+    530305648,
+    530305446,
     530305246,
     530305247,
     530305248,
@@ -1927,8 +1941,8 @@
     530305255,
     530305256,
     530305257,
-    530304746,
     530305258,
+    530304746,
     530305259,
     530305260,
     530305261,
@@ -2118,12 +2132,12 @@
     530305443,
     530305445,
     530305442,
+    530305450,
     530304933,
     530305448,
     530304940,
     530304941,
     530304778,
-    530305446,
     530305449,
     530305452,
     530304937,
@@ -2204,7 +2218,7 @@
     530305533,
     530305534,
     530305535,
-    530305648
+    530305649
   ],
   "last_batch_ts": 1797334340.9438286,
   "albums_done": {}
