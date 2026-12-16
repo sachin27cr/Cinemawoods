@@ -1904,15 +1904,18 @@
       "caption": "PRABHAS ANNOUNCES NEW COLLABORATION\nActor Prabhas has officially announced his next film project in collaboration with director Jithu Madhavan and UV Creations. Fans can expect an exciting cinematic experience soon.\nDrop your thoughts in the comments below!\n#Prabhas #JithuMadhavan #UVCreations #PxJM #Tollywood",
       "image": "graphics/d5517f2b54.jpg",
       "src_image": "graphics/d5517f2b54-src.jpg",
-      "status": "pending",
+      "status": "posted",
       "message_id": 3513,
       "created_ts": 1797390619.0910327,
-      "posted": {},
+      "posted": {
+        "facebook": "1228768816996547_122137593279475388",
+        "instagram": "18112224509636042",
+        "threads": "17960722275318017"
+      },
       "threads_text": "PRABHAS ANNOUNCES NEW COLLABORATION\nActor Prabhas has officially announced his next film project in collaboration with director Jithu Madhavan and UV Creations. Fans can expect an exciting cinematic experience soon.\nDrop your thoughts in the comments below!\n\n#Prabhas"
     }
   },
   "done_updates": [
-    530305647,
     530305648,
     530305649,
     530305650,
@@ -1922,6 +1925,7 @@
     530305654,
     530305655,
     530305656,
+    530305657,
     530305246,
     530305247,
     530305248,
@@ -1937,10 +1941,10 @@
     530304746,
     530305259,
     530305260,
-    530305258,
-    530305262,
-    530305263,
     530305261,
+    530305258,
+    530305263,
+    530305262,
     530305264,
     530305265,
     530305266,
@@ -2211,7 +2215,7 @@
     530305533,
     530305534,
     530305535,
-    530305657
+    530305658
   ],
   "last_batch_ts": 1797384676.3510566,
   "albums_done": {}
