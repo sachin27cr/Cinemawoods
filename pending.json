@@ -1908,15 +1908,18 @@
       "caption": "IRANDU VAANAM RELEASE DATE ANNOUNCED\nSathya Jyothi Films has confirmed the worldwide theatrical release of Irandu Vaanam for December 25. The film is directed by Ram Kumar with music composed by Dhibu Ninan Thomas and Kapil Kapilan.\nShare your thoughts on this new release update in the comments below.\n\n#IranduVaanam #SathyaJyothiFilms #RamKumar #TamilCinema #NewRelease",
       "image": "graphics/d735115f06.jpg",
       "src_image": "graphics/d735115f06-src.jpg",
-      "status": "pending",
+      "status": "posted",
       "message_id": 3555,
       "created_ts": 1797433021.421848,
-      "posted": {},
+      "posted": {
+        "facebook": "1228768816996547_122137693401475388",
+        "instagram": "18204825067385480",
+        "threads": "17949123696368024"
+      },
       "threads_text": "IRANDU VAANAM RELEASE DATE ANNOUNCED\nSathya Jyothi Films has confirmed the worldwide theatrical release of Irandu Vaanam for December 25. The film is directed by Ram Kumar with music composed by Dhibu Ninan Thomas and Kapil Kapilan.\nShare your thoughts on this new release update in the comments below.\n\n#IranduVaanam"
     }
   },
   "done_updates": [
-    530305654,
     530305655,
     530305656,
     530305657,
@@ -1926,6 +1929,7 @@
     530305661,
     530305662,
     530305663,
+    530305664,
     530305246,
     530305247,
     530305248,
@@ -2215,7 +2219,7 @@
     530305533,
     530305534,
     530305535,
-    530305664
+    530305665
   ],
   "last_batch_ts": 1797425627.3766115,
   "albums_done": {}
