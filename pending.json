@@ -1895,10 +1895,23 @@
       "message_id": 3509,
       "created_ts": 1797384676.3510544,
       "posted": {}
+    },
+    "d5517f2b54": {
+      "title": "Rebel Star Prabhas Announces New Film With Director Jithu Madhavan and UV Creations",
+      "headline": "Rebel Star Prabhas Announces New Film With Director Jithu Madhavan and UV Creations",
+      "link": "",
+      "source": "Your update",
+      "caption": "PRABHAS ANNOUNCES NEW COLLABORATION\nActor Prabhas has officially announced his next film project in collaboration with director Jithu Madhavan and UV Creations. Fans can expect an exciting cinematic experience soon.\nDrop your thoughts in the comments below!\n#Prabhas #JithuMadhavan #UVCreations #PxJM #Tollywood",
+      "image": "graphics/d5517f2b54.jpg",
+      "src_image": "graphics/d5517f2b54-src.jpg",
+      "status": "pending",
+      "message_id": 3513,
+      "created_ts": 1797390619.0910327,
+      "posted": {},
+      "threads_text": "PRABHAS ANNOUNCES NEW COLLABORATION\nActor Prabhas has officially announced his next film project in collaboration with director Jithu Madhavan and UV Creations. Fans can expect an exciting cinematic experience soon.\nDrop your thoughts in the comments below!\n\n#Prabhas"
     }
   },
   "done_updates": [
-    530305646,
     530305647,
     530305648,
     530305649,
@@ -1923,11 +1936,11 @@
     530305257,
     530304746,
     530305259,
-    530305258,
-    530305261,
     530305260,
+    530305258,
     530305262,
     530305263,
+    530305261,
     530305264,
     530305265,
     530305266,
@@ -2197,7 +2210,8 @@
     530305532,
     530305533,
     530305534,
-    530305535
+    530305535,
+    530305657
   ],
   "last_batch_ts": 1797384676.3510566,
   "albums_done": {}
