@@ -1920,8 +1920,6 @@
     }
   },
   "done_updates": [
-    530305655,
-    530305656,
     530305657,
     530305658,
     530305659,
@@ -1930,6 +1928,7 @@
     530305662,
     530305663,
     530305664,
+    530305665,
     530305246,
     530305247,
     530305248,
@@ -2219,8 +2218,29 @@
     530305533,
     530305534,
     530305535,
-    530305665
+    530305666,
+    530305667
   ],
   "last_batch_ts": 1797425627.3766115,
-  "albums_done": {}
+  "albums_done": {},
+  "open_req": {
+    "kind": "update",
+    "fields": {
+      "headline": "Official trailer for *Vishnuu Vishal* and *Mamitha Baiju* starrer *Irandu Vaanam* arrives tomorrow.",
+      "tag": "TRAILER",
+      "lang": "Tamil",
+      "strip_left": "TRAILER UPDATE",
+      "strip_right": "RELEASING TOMORROW",
+      "pointers": [
+        "Sathya Jyothi Films has announced that the official trailer for Irandu Vaanam will be released tomorrow.",
+        "Written and directed by Ram Kumar, the film stars Vishnuu Vishal and Mamitha Baiju in lead roles.",
+        "Produced by Sendhil Thyagarajan and Arjun Thyagarajan, the movie is set for a worldwide theatrical release on Dec 25th."
+      ],
+      "credit": "Poster: sathyajyothiffilms",
+      "footer": "Are you looking forward to the Irandu Vaanam trailer?",
+      "caption": "IRANDU VAANAM TRAILER ANNOUNCEMENT\n\nThe director of Mundasupatti and Ratsasan is back with a new big-screen venture. The project features music by Dhibu Ninan Thomas.\nTell us your expectations in the comments below.\n\n#IranduVaanam #VishnuuVishal #MamithaBaiju #RamKumar #SathyaJyothiFilms"
+    },
+    "ts": 1797433397.1232128,
+    "carousel": false
+  }
 }
