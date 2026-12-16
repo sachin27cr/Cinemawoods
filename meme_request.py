@@ -258,6 +258,7 @@ def handle_meme_screenshot(message: dict, store: dict, file_id: str, brief: str 
         return False
     from caption_gen import _call_gemini, image_to_b64
     b64 = image_to_b64(data)
+    gem_down = False
     parsed = None
     if b64:
         try:
@@ -267,6 +268,11 @@ def handle_meme_screenshot(message: dict, store: dict, file_id: str, brief: str 
                 search=False, image_b64=b64))
         except Exception as e:
             print(f"[WARN] Meme screenshot step failed: {e}")
+            gem_down = True
+    if not parsed and gem_down:
+        tg.send_text("\u26a0\ufe0f The AI that reads screenshots (Gemini) is overloaded or out of quota right now - it is NOT your screenshot. "
+                     "I already retried for about two minutes. Please send the same screenshot again in a few minutes.")
+        return False
     if not parsed:
         tg.send_text("I couldn't read film news text in that screenshot. Please send a clearer one with the word  meme  "
                      "in the caption, or write the meme yourself in the  meme:  format.")

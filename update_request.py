@@ -252,6 +252,7 @@ def handle_update_screenshot(message: dict, store: dict, file_id: str, brief: st
         return False
     from caption_gen import _call_gemini, image_to_b64
     b64 = image_to_b64(data)
+    gem_down = False
     f = None
     if b64:
         try:
@@ -260,6 +261,11 @@ def handle_update_screenshot(message: dict, store: dict, file_id: str, brief: st
                                          search=False, image_b64=b64))
         except Exception as e:
             print(f"[WARN] Update screenshot step failed: {e}")
+            gem_down = True
+    if not f and gem_down:
+        tg.send_text("\u26a0\ufe0f The AI that reads screenshots (Gemini) is overloaded or out of quota right now - it is NOT your screenshot. "
+                     "I already retried for about two minutes. Please send the same screenshot again in a few minutes.")
+        return False
     if not f:
         tg.send_text("I couldn't read film news text in that screenshot. Please send a clearer one with the word  update  "
                      "in the caption, or write the post yourself in the  update:  format (send  update:  alone to see it).")

@@ -105,11 +105,12 @@ SKIP_MODEL_WORDS = ("image", "tts", "live", "audio", "embedding", "robotics", "c
                     "gemma", "vision", "thinking-exp", "aqa", "imagen", "veo", "native-dialog")
 
 GEMINI_TIMEOUT = int(os.environ.get("GEMINI_TIMEOUT", "25"))     # seconds to wait for one Gemini answer
-GEMINI_BUDGET = int(os.environ.get("GEMINI_BUDGET", "70"))       # seconds one request may spend on trying models
+GEMINI_BUDGET = int(os.environ.get("GEMINI_BUDGET", "120"))      # seconds one request may spend on trying models (incl. waiting between rounds)
 STABLE_MODEL = "gemini-2.5-flash"   # tried first: the newest preview models are often overloaded (503) or out of quota (429)
 
 _discovered = None      # cached model list for this run
-_dead = set()           # models that returned 404 / quota-exhausted this run
+_dead = set()           # models that were overloaded / out of quota / timed out (retried after a pause)
+_gone = set()           # models that returned 404: retired for good
 
 
 ERRORS = []  # distinct recent Gemini errors this run (key removed), shown in the Telegram report
@@ -155,8 +156,11 @@ def _discover_models() -> list:
 def _models_to_try():
     models = []
     explicit = os.environ.get("GEMINI_MODEL", "").strip() or STABLE_MODEL
-    for m in [explicit] + _discover_models()[:2] + LAST_RESORT_MODELS:
-        if m and m not in models and m not in _dead:
+    found = _discover_models()
+    if explicit == STABLE_MODEL and found and explicit not in found:
+        explicit = ""        # Google retired it: do not waste a call on a 404
+    for m in [explicit] + found[:3] + LAST_RESORT_MODELS:
+        if m and m not in models and m not in _dead and m not in _gone:
             models.append(m)
     return models
 
@@ -220,7 +224,7 @@ def _try_model(model: str, prompt: str, search: bool = True, image_b64: str = ""
                 if e.code in (401, 403) and "search" not in body.lower():
                     raise
                 if e.code == 404:
-                    _dead.add(model)
+                    _gone.add(model)
                     raise
                 if e.code == 429:
                     delay = _retry_delay(body)
@@ -257,18 +261,28 @@ def _call_gemini(prompt: str, search: bool = True, image_b64: str = "") -> str:
 
     last_error = "unknown error"
     deadline = time.time() + GEMINI_BUDGET
-    for model in _models_to_try():
-        if time.time() > deadline:
-            last_error += " (time budget used up)"
+    for rnd in range(3):
+        permanent = False
+        for model in _models_to_try():
+            if time.time() > deadline:
+                last_error += " (time budget used up)"
+                raise RuntimeError(last_error)
+            try:
+                return _try_model(model, prompt, search, image_b64)
+            except urllib.error.HTTPError as e:
+                last_error = f"{model}: HTTP {e.code}"
+                if e.code in (401, 403):
+                    permanent = True
+                    break  # bad key or permission: other models will fail the same way
+            except Exception as e:
+                last_error = f"{model}: {e}"
+        # Every model failed. 503 / timeouts / per-minute quota are usually over in seconds: wait, then try them all again.
+        if permanent or rnd == 2 or time.time() + 10 > deadline:
             break
-        try:
-            return _try_model(model, prompt, search, image_b64)
-        except urllib.error.HTTPError as e:
-            last_error = f"{model}: HTTP {e.code}"
-            if e.code in (401, 403):
-                break  # bad key or permission: other models will fail the same way
-        except Exception as e:
-            last_error = f"{model}: {e}"
+        pause = 8 * (rnd + 1)
+        print(f"[INFO] Every Gemini model failed ({last_error}); waiting {pause}s and trying again (round {rnd + 2} of 3)")
+        time.sleep(pause)
+        _dead.clear()
     raise RuntimeError(last_error)
 
 
