@@ -35,6 +35,7 @@ HELP = (
     "  ott: NOV 16 – NOV 22\n"
     "  Premada Oorali | Prime Video | Nov 17 | Kannada, Telugu, Tamil, Malayalam, Hindi\n"
     "  Cult | Prime Video | Nov 19 | Telugu, Tamil, Hindi | Action horror: a deadly game traps a Goa pub party\n\n"
+    "ottpost:  the OTT CAROUSEL (cover + one slide per film, same films as the reel). Send  /ottpost  to see how.\n\n"
     "theatre:  films releasing in theatres this week - paste your list as it is (title line with the dates in "
     "brackets, TELUGU / TAMIL / MALAYALAM / KANNADA headings, then  Title – Genre – Date  with a line of "
     "description under each). Posters in the same order as the films.\n\n"

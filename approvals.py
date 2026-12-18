@@ -21,6 +21,7 @@ import update_request
 import ig_link
 import brief
 import reel_request
+import ott_post
 import tips
 
 
@@ -585,6 +586,9 @@ def handle_message(message: dict, store: dict) -> bool:
         if _igp:
             return _handle_ig_link(message, store, _igp)
 
+    if ott_post.is_request(text) and not message.get("reply_to_message"):
+        # weekly OTT CAROUSEL: cover + one slide per film (album of posters + a caption that starts with  ottpost: )
+        return ott_post.handle(message, store, file_ids)
     if reel_request.is_reel_request(text) and not message.get("reply_to_message"):
         return reel_request.handle_reel_request(message, store, file_ids)
     if meme_request.is_meme_request(text) and not message.get("reply_to_message"):
