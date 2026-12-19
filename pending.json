@@ -2051,10 +2051,23 @@
       "message_id": 3686,
       "created_ts": 1797696280.3063133,
       "posted": {}
+    },
+    "e947c2b3c8": {
+      "title": "Roopa Rao, Director of Gantumoote, Releases Teaser for Next Project Bhayankara Preeti",
+      "headline": "Roopa Rao, Director of Gantumoote, Releases Teaser for Next Project Bhayankara Preeti",
+      "link": "",
+      "source": "Your update",
+      "caption": "ROOPA RAO UNVEILS BHAYANKARA PREETI TEASER\nThe director of Gantumoote introduces the world of Manu and Moni in a new Kannada teaser. Fans are invited to share their thoughts on this small town timeless love story.\nComment your thoughts below!\n#RoopaRao #BhayankaraPreeti #KannadaTeaser #Gantumoote #NewRelease",
+      "image": "graphics/e947c2b3c8.jpg",
+      "src_image": "graphics/e947c2b3c8-src.jpg",
+      "status": "pending",
+      "message_id": 3696,
+      "created_ts": 1797699010.0873969,
+      "posted": {},
+      "threads_text": "ROOPA RAO UNVEILS BHAYANKARA PREETI TEASER\nThe director of Gantumoote introduces the world of Manu and Moni in a new Kannada teaser. Fans are invited to share their thoughts on this small town timeless love story.\nComment your thoughts below!\n\n#RoopaRao"
     }
   },
   "done_updates": [
-    530305672,
     530305673,
     530305674,
     530305675,
@@ -2066,6 +2079,7 @@
     530305681,
     530305682,
     530305684,
+    530305685,
     530305246,
     530305247,
     530305248,
@@ -2091,15 +2105,15 @@
     530305268,
     530305269,
     530305270,
-    530305271,
-    530305272,
     530304759,
     530304760,
+    530305271,
+    530305272,
     530304761,
     530305276,
     530304765,
-    530304766,
     530305278,
+    530304766,
     530305280,
     530305281,
     530304768,
@@ -2353,27 +2367,8 @@
     530305533,
     530305534,
     530305535,
-    530305685
+    530305686
   ],
   "last_batch_ts": 1797696280.3063166,
-  "albums_done": {},
-  "open_req": {
-    "kind": "update",
-    "fields": {
-      "headline": "*Roopa Rao*, Director of *Gantumoote*, Releases Teaser for Next Project *Bhayankara Preeti*",
-      "tag": "TRAILER",
-      "lang": "Kannada",
-      "strip_left": "Director",
-      "strip_right": "Roopa Rao",
-      "pointers": [
-        "*Roopa Rao*, the director of *Gantumoote*, unveils the first glimpse into the world of Manu and Moni through a new teaser.",
-        "The project, titled *Bhayankara Preeti*, is described as a small town grand story about a timeless love created by the characters."
-      ],
-      "credit": "Poster: @rao_roopa",
-      "footer": "Are you excited to watch Bhayankara Preeti?",
-      "caption": "ROOPA RAO UNVEILS BHAYANKARA PREETI TEASER\nThe director of Gantumoote introduces the world of Manu and Moni in a new Kannada teaser. Fans are invited to share their thoughts on this small town timeless love story.\nComment your thoughts below!\n#RoopaRao #BhayankaraPreeti #KannadaTeaser #Gantumoote #NewRelease"
-    },
-    "ts": 1797698932.0769315,
-    "carousel": false
-  }
+  "albums_done": {}
 }
