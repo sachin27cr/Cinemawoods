@@ -2054,7 +2054,6 @@
     }
   },
   "done_updates": [
-    530305671,
     530305672,
     530305673,
     530305674,
@@ -2066,6 +2065,7 @@
     530305680,
     530305681,
     530305682,
+    530305684,
     530305246,
     530305247,
     530305248,
@@ -2091,15 +2091,15 @@
     530305268,
     530305269,
     530305270,
-    530304759,
-    530304760,
     530305271,
     530305272,
+    530304759,
+    530304760,
     530304761,
     530305276,
     530304765,
-    530305278,
     530304766,
+    530305278,
     530305280,
     530305281,
     530304768,
@@ -2353,27 +2353,27 @@
     530305533,
     530305534,
     530305535,
-    530305684
+    530305685
   ],
   "last_batch_ts": 1797696280.3063166,
   "albums_done": {},
   "open_req": {
     "kind": "update",
     "fields": {
-      "headline": "Roopa Rao unveils *Bhankara Preeti*, official *Kannada teaser*, featuring *Manu* and *Moni*.",
+      "headline": "*Roopa Rao*, Director of *Gantumoote*, Releases Teaser for Next Project *Bhayankara Preeti*",
       "tag": "TRAILER",
       "lang": "Kannada",
       "strip_left": "Director",
       "strip_right": "Roopa Rao",
       "pointers": [
-        "Director Roopa Rao releases the official Kannada teaser of Bhankara Preeti, offering a first glimpse into the world of characters Manu and Moni.",
-        "The makers describe the project as a small town, grand story of timeless love where the protagonists created a story for love itself."
+        "*Roopa Rao*, the director of *Gantumoote*, unveils the first glimpse into the world of Manu and Moni through a new teaser.",
+        "The project, titled *Bhayankara Preeti*, is described as a small town grand story about a timeless love created by the characters."
       ],
-      "credit": "Poster: ameyuktistudios",
-      "footer": "Are you excited to watch Bhankara Preeti?",
-      "caption": "BHAYANKARA PREETI TEASER OUT\nDirector Roopa Rao presents a glimpse into the world of Manu and Moni. The official Kannada teaser highlights a small town story of timeless love.\nShare your thoughts on the teaser in the comments below.\n\n#BhankaraPreeti #RoopaRao #KannadaTeaser #ManuAndMoni #NewMovie"
+      "credit": "Poster: @rao_roopa",
+      "footer": "Are you excited to watch Bhayankara Preeti?",
+      "caption": "ROOPA RAO UNVEILS BHAYANKARA PREETI TEASER\nThe director of Gantumoote introduces the world of Manu and Moni in a new Kannada teaser. Fans are invited to share their thoughts on this small town timeless love story.\nComment your thoughts below!\n#RoopaRao #BhayankaraPreeti #KannadaTeaser #Gantumoote #NewRelease"
     },
-    "ts": 1797698815.3013,
+    "ts": 1797698932.0769315,
     "carousel": false
   }
 }
