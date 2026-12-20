@@ -2241,15 +2241,18 @@
       "caption": "AJITH KUMAR DARE DEVIL FIRST LOOK OUT\nThe first look poster for Dare Devil starring Ajith Kumar has been officially revealed. The action film is scheduled for release in October 2027.\nComment your excitement below!\n\n#AjithKumar #DareDevil #AdhikRavichandran #Anirudh #Kollywood",
       "image": "graphics/8789af4818.jpg",
       "src_image": "graphics/8789af4818-src.jpg",
-      "status": "pending",
+      "status": "posted",
       "message_id": 3752,
       "created_ts": 1797740603.9725735,
-      "posted": {},
+      "posted": {
+        "facebook": "1228768816996547_122138423823475388",
+        "instagram": "18097632068209436",
+        "threads": "18124711990979446"
+      },
       "threads_text": "AJITH KUMAR DARE DEVIL FIRST LOOK OUT\nThe first look poster for Dare Devil starring Ajith Kumar has been officially revealed. The action film is scheduled for release in October 2027.\nComment your excitement below!\n\n#AjithKumar"
     }
   },
   "done_updates": [
-    530305697,
     530305698,
     530305699,
     530305700,
@@ -2261,6 +2264,7 @@
     530305706,
     530305707,
     530305708,
+    530305709,
     530305246,
     530305247,
     530305248,
@@ -2286,15 +2290,15 @@
     530305268,
     530305269,
     530305270,
-    530305271,
-    530305272,
     530304759,
     530304760,
+    530305271,
+    530305272,
     530304761,
     530305276,
     530304765,
-    530304766,
     530305278,
+    530304766,
     530305280,
     530305281,
     530304768,
@@ -2548,7 +2552,7 @@
     530305533,
     530305534,
     530305535,
-    530305709
+    530305710
   ],
   "last_batch_ts": 1797730290.4308617,
   "albums_done": {}
