@@ -2172,10 +2172,23 @@
       "created_ts": 1797739999.982634,
       "posted": {},
       "threads_text": "VIJAY SETHUPATHI IN SLUM DOG 33 TEMPLE ROAD\nThe new film directed by Puri Jagannadh is scheduled for a worldwide cinematic release on 05 03 27.\nDrop your thoughts in the comments below!\n\n#VijaySethupathi"
+    },
+    "05f35c0fca": {
+      "title": "Ajith Kumar stars in Dare Devil, directed by Adhik Ravichandran for October 2027 release.",
+      "headline": "Ajith Kumar stars in Dare Devil, directed by Adhik Ravichandran for October 2027 release.",
+      "link": "",
+      "source": "Your update",
+      "caption": "AJITH KUMAR DARE DEVIL FIRST LOOK OUT\nThe first look poster for Dare Devil starring Ajith Kumar has been officially revealed. The action film is scheduled for release in October 2027.\nComment your excitement below!\n\n#AjithKumar #DareDevil #AdhikRavichandran #Anirudh #Kollywood",
+      "image": "graphics/05f35c0fca.jpg",
+      "src_image": "graphics/05f35c0fca-src.jpg",
+      "status": "pending",
+      "message_id": 3741,
+      "created_ts": 1797740131.7285223,
+      "posted": {},
+      "threads_text": "AJITH KUMAR DARE DEVIL FIRST LOOK OUT\nThe first look poster for Dare Devil starring Ajith Kumar has been officially revealed. The action film is scheduled for release in October 2027.\nComment your excitement below!\n\n#AjithKumar"
     }
   },
   "done_updates": [
-    530305691,
     530305692,
     530305693,
     530305694,
@@ -2213,15 +2226,15 @@
     530305268,
     530305269,
     530305270,
-    530305271,
-    530305272,
     530304759,
     530304760,
+    530305271,
+    530305272,
     530304761,
     530305276,
     530304765,
-    530304766,
     530305278,
+    530304766,
     530305280,
     530305281,
     530304768,
@@ -2474,7 +2487,8 @@
     530305532,
     530305533,
     530305534,
-    530305535
+    530305535,
+    530305704
   ],
   "last_batch_ts": 1797730290.4308617,
   "albums_done": {}
