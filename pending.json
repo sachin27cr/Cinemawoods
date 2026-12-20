@@ -2227,10 +2227,14 @@
       "caption": "SLUM DOG 33 TEMPLE ROAD RELEASE DATE ANNOUNCED\nThe makers of the Vijay Sethupathi starrer have locked their worldwide theatrical release date. Fans can watch the film in cinemas on the officially announced date.\nShare your thoughts on this release announcement in the comments below.\n\n#VijaySethupathi #SlumDog33TempleRoad #PuriJagannadh #CharmmeKaur #NewRelease",
       "image": "graphics/7e0d056ea5.jpg",
       "src_image": "graphics/7e0d056ea5-src.jpg",
-      "status": "pending",
+      "status": "posted",
       "message_id": 3749,
       "created_ts": 1797740485.4249356,
-      "posted": {},
+      "posted": {
+        "facebook": "1228768816996547_122138424123475388",
+        "instagram": "18431102374154289",
+        "threads": "18118019054248115"
+      },
       "threads_text": "SLUM DOG 33 TEMPLE ROAD RELEASE DATE ANNOUNCED\nThe makers of the Vijay Sethupathi starrer have locked their worldwide theatrical release date. Fans can watch the film in cinemas on the officially announced date.\nShare your thoughts on this release announcement in the comments below.\n\n#VijaySethupathi"
     },
     "8789af4818": {
@@ -2253,7 +2257,6 @@
     }
   },
   "done_updates": [
-    530305698,
     530305699,
     530305700,
     530305701,
@@ -2265,6 +2268,7 @@
     530305707,
     530305708,
     530305709,
+    530305710,
     530305246,
     530305247,
     530305248,
@@ -2290,15 +2294,15 @@
     530305268,
     530305269,
     530305270,
-    530304759,
-    530304760,
     530305271,
     530305272,
+    530304759,
+    530304760,
     530304761,
     530305276,
     530304765,
-    530305278,
     530304766,
+    530305278,
     530305280,
     530305281,
     530304768,
@@ -2552,7 +2556,7 @@
     530305533,
     530305534,
     530305535,
-    530305710
+    530305711
   ],
   "last_batch_ts": 1797730290.4308617,
   "albums_done": {}
