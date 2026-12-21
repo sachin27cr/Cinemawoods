@@ -2228,15 +2228,18 @@
       "caption": "DADA RELEASE DATE ANNOUNCED\nThe Gopichand Malineni film Dada has locked its theatrical release date. Fans can catch the movie in theatres starting December 24th.\nDrop your thoughts in the comments below.\n\n#Dada #GopichandMalineni #ThamanS #Tollywood #TheatricalRelease",
       "image": "graphics/cfeec6db2e.jpg",
       "src_image": "graphics/cfeec6db2e-src.jpg",
-      "status": "pending",
+      "status": "posted",
       "message_id": 3824,
       "created_ts": 1797866943.0672545,
-      "posted": {},
+      "posted": {
+        "facebook": "1228768816996547_122138723475475388",
+        "instagram": "17919347088488896",
+        "threads": "18086535449759408"
+      },
       "threads_text": "DADA RELEASE DATE ANNOUNCED\nThe Gopichand Malineni film Dada has locked its theatrical release date. Fans can catch the movie in theatres starting December 24th.\nDrop your thoughts in the comments below.\n\n#Dada"
     }
   },
   "done_updates": [
-    530305707,
     530305708,
     530305709,
     530305710,
@@ -2248,6 +2251,7 @@
     530305716,
     530305717,
     530305718,
+    530305719,
     530305246,
     530305247,
     530305248,
@@ -2273,15 +2277,15 @@
     530305268,
     530305269,
     530305270,
-    530304759,
-    530304760,
     530305271,
     530305272,
+    530304759,
+    530304760,
     530304761,
     530305276,
     530304765,
-    530305278,
     530304766,
+    530305278,
     530305280,
     530305281,
     530304768,
@@ -2535,7 +2539,7 @@
     530305533,
     530305534,
     530305535,
-    530305719
+    530305720
   ],
   "last_batch_ts": 1797863483.4120932,
   "albums_done": {}
