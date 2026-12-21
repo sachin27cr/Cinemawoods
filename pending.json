@@ -2273,10 +2273,23 @@
         "threads": "18143688607716023"
       },
       "threads_text": "MEGASTAR CHIRANJEEVI STARRER KAAKA ANNOUNCED\nThe upcoming Telugu film Kaaka starring Megastar Chiranjeevi has locked its theatrical release date. Fans can watch the Bobby Kolli directorial in cinemas on January 13, 2027.\nDrop your thoughts in the comments below!\n\n#Kaaka"
+    },
+    "f929b80244": {
+      "title": "PRABHAS LAUNCHES YELLAMMA'S FIRST SINGLE THE SOUL OF YELLAMMA ON DECEMBER 21",
+      "headline": "PRABHAS LAUNCHES YELLAMMA'S FIRST SINGLE THE SOUL OF YELLAMMA ON DECEMBER 21",
+      "link": "",
+      "source": "Your update",
+      "caption": "THE SOUL OF YELLAMMA LAUNCHES TODAY\n\nPrabhas launches the first single of Devi Sri Prasad's acting debut Yellamma. The film releases worldwide on March 5, 2027.\n\nTell us your favourite DSP track in the comments and tag a Rockstar fan!\n\n#Yellamma #DeviSriPrasad #Prabhas #DilRaju #TeluguCinema",
+      "image": "graphics/f929b80244.jpg",
+      "src_image": "graphics/f929b80244-src.jpg",
+      "status": "pending",
+      "message_id": 3840,
+      "created_ts": 1797868082.049263,
+      "posted": {},
+      "threads_text": "THE SOUL OF YELLAMMA LAUNCHES TODAY\n\nPrabhas launches the first single of Devi Sri Prasad's acting debut Yellamma. The film releases worldwide on March 5, 2027.\n\nTell us your favourite DSP track in the comments and tag a Rockstar fan!\n\n#Yellamma"
     }
   },
   "done_updates": [
-    530305715,
     530305716,
     530305717,
     530305718,
@@ -2288,6 +2301,7 @@
     530305724,
     530305725,
     530305726,
+    530305727,
     530305246,
     530305247,
     530305248,
@@ -2313,15 +2327,15 @@
     530305268,
     530305269,
     530305270,
-    530304759,
-    530304760,
     530305271,
     530305272,
+    530304759,
+    530304760,
     530304761,
     530305276,
     530304765,
-    530305278,
     530304766,
+    530305278,
     530305280,
     530305281,
     530304768,
@@ -2575,7 +2589,7 @@
     530305533,
     530305534,
     530305535,
-    530305727
+    530305728
   ],
   "last_batch_ts": 1797863483.4120932,
   "albums_done": {}
