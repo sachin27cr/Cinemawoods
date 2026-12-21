@@ -2177,16 +2177,32 @@
       "caption": "FIRST SINGLE RISE ANNOUNCED\nThe first single Rise from Slum Dog 33 Temple Road has been officially announced for release on December 23rd. Fans can watch the lyrical video in multiple languages including Tamil, Telugu, Hindi, Kannada, and Malayalam.\nShare your excitement in the comments.\n\n#SlumDog #SlumDog33TempleRoad #RiseSong #PuriJagannadh #VijaySethupathi",
       "image": "graphics/b0bf009b00.jpg",
       "src_image": "graphics/b0bf009b00-src.jpg",
-      "status": "pending",
+      "status": "posted",
       "message_id": 3811,
       "created_ts": 1797866632.775502,
-      "posted": {},
+      "posted": {
+        "facebook": "1228768816996547_122138722053475388",
+        "instagram": "18123289499029774",
+        "threads": "18207116092379716"
+      },
       "threads_text": "FIRST SINGLE RISE ANNOUNCED\nThe first single Rise from Slum Dog 33 Temple Road has been officially announced for release on December 23rd. Fans can watch the lyrical video in multiple languages including Tamil, Telugu, Hindi, Kannada, and Malayalam.\nShare your excitement in the comments.\n\n#SlumDog"
+    },
+    "64e1f6265a": {
+      "title": "Gopichand Malineni film Dada locks December 24th theatrical release date.",
+      "headline": "Gopichand Malineni film Dada locks December 24th theatrical release date.",
+      "link": "",
+      "source": "Your update",
+      "caption": "DADA RELEASE DATE ANNOUNCED\nThe Gopichand Malineni film Dada has locked its theatrical release date. Fans can catch the movie in theatres starting December 24th.\nDrop your thoughts in the comments below.\n\n#Dada #GopichandMalineni #ThamanS #Tollywood #TheatricalRelease",
+      "image": "graphics/64e1f6265a.jpg",
+      "src_image": "graphics/64e1f6265a-src.jpg",
+      "status": "pending",
+      "message_id": 3814,
+      "created_ts": 1797866710.0765793,
+      "posted": {},
+      "threads_text": "DADA RELEASE DATE ANNOUNCED\nThe Gopichand Malineni film Dada has locked its theatrical release date. Fans can catch the movie in theatres starting December 24th.\nDrop your thoughts in the comments below.\n\n#Dada"
     }
   },
   "done_updates": [
-    530305701,
-    530305702,
     530305703,
     530305704,
     530305705,
@@ -2196,6 +2212,8 @@
     530305709,
     530305710,
     530305711,
+    530305712,
+    530305713,
     530305246,
     530305247,
     530305248,
@@ -2221,15 +2239,15 @@
     530305268,
     530305269,
     530305270,
-    530304759,
-    530304760,
     530305271,
     530305272,
+    530304759,
+    530304760,
     530304761,
     530305276,
     530304765,
-    530305278,
     530304766,
+    530305278,
     530305280,
     530305281,
     530304768,
@@ -2483,28 +2501,9 @@
     530305533,
     530305534,
     530305535,
-    530305712,
-    530305713
+    530305714,
+    530305715
   ],
   "last_batch_ts": 1797863483.4120932,
-  "albums_done": {},
-  "open_req": {
-    "kind": "update",
-    "fields": {
-      "headline": "*Megastar Chiranjeevi*'s *Kaaka* Confirmed for Release on *13.1.27*",
-      "tag": "UPDATE",
-      "lang": "Telugu",
-      "strip_left": "Release Date",
-      "strip_right": "13.1.27",
-      "pointers": [
-        "Megastar Chiranjeevi's upcoming film Kaaka has officially locked its theatrical release date as 13.1.27, according to the latest updates shared by the production team.",
-        "Directed by Bobby Kollu and produced with Venkat K Narayana under KVN Productions, the movie features music by Thaman S and cinematography by Vijay Kartik Kannan."
-      ],
-      "credit": "Poster: kvn.productions",
-      "footer": "Are you ready to witness Megastar Chiranjeevi on the big screen this Sankranti?",
-      "caption": "KAAKA RELEASE DATE ANNOUNCED\nMegastar Chiranjeevi starrer Kaaka has locked its grand theatrical release date for Sankranti. The film is directed by Bobby Kollu and backed by KVN Productions.\nDrop your excitement in the comments.\n#Kaaka #Chiranjeevi #BobbyKollu #KVNProductions #Tollywood"
-    },
-    "ts": 1797866649.2984977,
-    "carousel": false
-  }
+  "albums_done": {}
 }
