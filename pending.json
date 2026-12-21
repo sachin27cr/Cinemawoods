@@ -2282,15 +2282,18 @@
       "caption": "THE SOUL OF YELLAMMA LAUNCHES TODAY\n\nPrabhas launches the first single of Devi Sri Prasad's acting debut Yellamma. The film releases worldwide on March 5, 2027.\n\nTell us your favourite DSP track in the comments and tag a Rockstar fan!\n\n#Yellamma #DeviSriPrasad #Prabhas #DilRaju #TeluguCinema",
       "image": "graphics/f929b80244.jpg",
       "src_image": "graphics/f929b80244-src.jpg",
-      "status": "pending",
+      "status": "posted",
       "message_id": 3840,
       "created_ts": 1797868082.049263,
-      "posted": {},
+      "posted": {
+        "facebook": "1228768816996547_122138726769475388",
+        "instagram": "18362633629168579",
+        "threads": "17922931332513348"
+      },
       "threads_text": "THE SOUL OF YELLAMMA LAUNCHES TODAY\n\nPrabhas launches the first single of Devi Sri Prasad's acting debut Yellamma. The film releases worldwide on March 5, 2027.\n\nTell us your favourite DSP track in the comments and tag a Rockstar fan!\n\n#Yellamma"
     }
   },
   "done_updates": [
-    530305716,
     530305717,
     530305718,
     530305719,
@@ -2302,6 +2305,7 @@
     530305725,
     530305726,
     530305727,
+    530305728,
     530305246,
     530305247,
     530305248,
@@ -2327,15 +2331,15 @@
     530305268,
     530305269,
     530305270,
-    530305271,
-    530305272,
     530304759,
     530304760,
+    530305271,
+    530305272,
     530304761,
     530305276,
     530304765,
-    530304766,
     530305278,
+    530304766,
     530305280,
     530305281,
     530304768,
@@ -2589,7 +2593,7 @@
     530305533,
     530305534,
     530305535,
-    530305728
+    530305729
   ],
   "last_batch_ts": 1797863483.4120932,
   "albums_done": {}
