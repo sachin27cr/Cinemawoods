@@ -2264,15 +2264,18 @@
       "caption": "MEGASTAR CHIRANJEEVI STARRER KAAKA ANNOUNCED\nThe upcoming Telugu film Kaaka starring Megastar Chiranjeevi has locked its theatrical release date. Fans can watch the Bobby Kolli directorial in cinemas on January 13, 2027.\nDrop your thoughts in the comments below!\n\n#Kaaka #Chiranjeevi #BobbyKolli #KVNProductions #Tollywood",
       "image": "graphics/66d48d285c.jpg",
       "src_image": "graphics/66d48d285c-src.jpg",
-      "status": "pending",
+      "status": "posted",
       "message_id": 3837,
       "created_ts": 1797867761.9033296,
-      "posted": {},
+      "posted": {
+        "facebook": "1228768816996547_122138726343475388",
+        "instagram": "18120761693178046",
+        "threads": "18143688607716023"
+      },
       "threads_text": "MEGASTAR CHIRANJEEVI STARRER KAAKA ANNOUNCED\nThe upcoming Telugu film Kaaka starring Megastar Chiranjeevi has locked its theatrical release date. Fans can watch the Bobby Kolli directorial in cinemas on January 13, 2027.\nDrop your thoughts in the comments below!\n\n#Kaaka"
     }
   },
   "done_updates": [
-    530305714,
     530305715,
     530305716,
     530305717,
@@ -2284,6 +2287,7 @@
     530305723,
     530305724,
     530305725,
+    530305726,
     530305246,
     530305247,
     530305248,
@@ -2309,15 +2313,15 @@
     530305268,
     530305269,
     530305270,
-    530305271,
-    530305272,
     530304759,
     530304760,
+    530305271,
+    530305272,
     530304761,
     530305276,
     530304765,
-    530304766,
     530305278,
+    530304766,
     530305280,
     530305281,
     530304768,
@@ -2571,7 +2575,7 @@
     530305533,
     530305534,
     530305535,
-    530305726
+    530305727
   ],
   "last_batch_ts": 1797863483.4120932,
   "albums_done": {}
