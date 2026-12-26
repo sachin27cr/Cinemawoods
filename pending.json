@@ -1881,10 +1881,23 @@
       "message_id": 3993,
       "created_ts": 1798271375.4795215,
       "posted": {}
+    },
+    "c43c1e4846": {
+      "title": "G2 LOCKS MARCH 25, 2027 FOR WORLDWIDE RELEASE",
+      "headline": "G2 LOCKS MARCH 25, 2027 FOR WORLDWIDE RELEASE",
+      "link": "",
+      "source": "Your update",
+      "caption": "G2 LOCKS MARCH 25, 2027 FOR WORLDWIDE RELEASE\n\nThe makers of G2, the sequel to Goodachari, have confirmed a March 25, 2027 theatrical release in Telugu and Hindi. Adivi Sesh returns as Agent Gopi, with Emraan Hashmi in a mysterious role and Wamiqa Gabbi as the lead. The film was shot across six countries over 150 days and was first announced for May 1, 2026.\n\nAre you ready for Agent Gopi's return? Comment below.\n\n#G2 #AdiviSesh #Goodachari2 #Tollywood #EmraanHashmi",
+      "image": "graphics/c43c1e4846.jpg",
+      "src_image": "graphics/c43c1e4846-src.jpg",
+      "status": "pending",
+      "message_id": 3996,
+      "created_ts": 1798280429.7218635,
+      "posted": {},
+      "threads_text": "G2 LOCKS MARCH 25, 2027 FOR WORLDWIDE RELEASE\n\nThe makers of G2, the sequel to Goodachari, have confirmed a March 25, 2027 theatrical release in Telugu and Hindi. Adivi Sesh returns as Agent Gopi, with Emraan Hashmi in a mysterious role and Wamiqa Gabbi as the lead. The film was shot across six countries over 150 days and was first announced for May 1, 2026.\n\nAre you ready for Agent Gopi's return? Comment below.\n\n#Tollywood"
     }
   },
   "done_updates": [
-    530305717,
     530305718,
     530305719,
     530305720,
@@ -1922,15 +1935,15 @@
     530305268,
     530305269,
     530305270,
-    530305271,
-    530305272,
     530304759,
     530304760,
+    530305271,
+    530305272,
     530304761,
     530305276,
     530304765,
-    530304766,
     530305278,
+    530304766,
     530305280,
     530305281,
     530304768,
@@ -2183,7 +2196,8 @@
     530305532,
     530305533,
     530305534,
-    530305535
+    530305535,
+    530305730
   ],
   "last_batch_ts": 1798271375.4795256,
   "albums_done": {}
