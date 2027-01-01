@@ -2113,11 +2113,23 @@
       "message_id": 4193,
       "created_ts": 1798781571.8199723,
       "posted": {}
+    },
+    "b1f64e8e0b": {
+      "title": "A blood-soaked stare, a fierce new poster, and NTR welcomes 2027 as the Year of the Dragon",
+      "headline": "A blood-soaked stare, a fierce new poster, and NTR welcomes 2027 as the Year of the Dragon",
+      "link": "",
+      "source": "Your meme",
+      "caption": "Dragon goes back to 1967 and into the opium trade of the Golden Triangle, with @jrntr in a leaner, more rugged look. Bhuvan Gowda (@bhuvanphotography) is behind the camera.\n\nOnce planned for June 2026, the film now arrives in five languages, with music by Ravi Basrur.\n\nTag the NTR fan who is already counting the days.\n\n#Dragon #JrNTR #PrashanthNeel #NTRNeel #Tollywood\n\n@jrntr__ @jr_ntr_creations_",
+      "image": "graphics/b1f64e8e0b.jpg",
+      "src_image": "",
+      "status": "pending",
+      "message_id": 4197,
+      "created_ts": 1798789903.950949,
+      "posted": {},
+      "threads_text": "Dragon goes back to 1967 and into the opium trade of the Golden Triangle, with @jrntr in a leaner, more rugged look. Bhuvan Gowda (@bhuvanphotography) is behind the camera.\n\nOnce planned for June 2026, the film now arrives in five languages, with music by Ravi Basrur.\n\nTag the NTR fan who is already counting the days.\n\n#Dragon"
     }
   },
   "done_updates": [
-    530305720,
-    530305721,
     530305722,
     530305723,
     530305724,
@@ -2154,15 +2166,15 @@
     530305268,
     530305269,
     530305270,
-    530304759,
-    530304760,
     530305271,
     530305272,
+    530304759,
+    530304760,
     530304761,
     530305276,
     530304765,
-    530305278,
     530304766,
+    530305278,
     530305280,
     530305281,
     530304768,
@@ -2415,8 +2427,12 @@
     530305532,
     530305533,
     530305534,
-    530305535
+    530305535,
+    530305733,
+    530305734
   ],
   "last_batch_ts": 1798781571.8199756,
-  "albums_done": {}
+  "albums_done": {
+    "14390318166692381": 1798789871.4983795
+  }
 }
